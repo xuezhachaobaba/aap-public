@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..models import Artifact, CheckResult, CheckStatus, Claim
+from ..models import Artifact, CheckResult, CheckStatus
 from ..registry import Registry
 
 if TYPE_CHECKING:  # runtime import would be circular for the index module

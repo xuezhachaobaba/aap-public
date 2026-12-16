@@ -30,9 +30,7 @@ from aap.corpus import build_pwc_corpus
 from aap.models import (Actor, Artifact, Asset, AssetType, Claim, ClaimType,
                         MetricReport, ReproSpec)
 from aap.registry import Registry
-from aap.trust import ReputationLedger, ReviewPipeline
 from aap.verify.comparison import check_l3
-from aap.verify.index import MetricIndex
 from aap.verify.repro import check_l2
 
 REPO = Path(__file__).resolve().parents[1]

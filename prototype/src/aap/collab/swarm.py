@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ..citation.graph import KnowledgeGraph
-from ..models import AgentIdentity, AgentKind, Artifact, Query
+from ..models import AgentIdentity, AgentKind, Query
 from ..registry import Registry
 from ..search import search
 from ..trust.pipeline import ReviewPipeline

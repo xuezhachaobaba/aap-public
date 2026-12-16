@@ -14,7 +14,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from ..ids import parse_urn
-from ..models import Artifact, CitationRelation
+from ..models import CitationRelation
 from ..registry import Registry
 
 
@@ -46,9 +46,6 @@ class KnowledgeGraph:
         return self
 
     # ---- queries -----------------------------------------------------------
-
-    def citations_of(self, aid: str) -> list[Edge]:
-        return [e for e in self.edges if e.src == aid]
 
     def cited_by(self, aid: str) -> list[Edge]:
         return [e for e in self.edges if e.dst == aid]
@@ -90,15 +87,6 @@ class KnowledgeGraph:
                         abs(m.value - t.value) / denom, 4)
             out.append({"by": src.slug, "relation": e.relation.value,
                         "rel_delta": agreement})
-        return out
-
-    def contradictions(self) -> list[dict]:
-        out = []
-        for art in self.registry.all():
-            for cite in art.citations:
-                if cite.relation is not CitationRelation.contradicts:
-                    continue
-                out.append({"who": art.slug, "against": cite.target, "note": cite.note})
         return out
 
     # ---- gap detection -------------------------------------------------------

@@ -163,12 +163,6 @@ class Registry:
                 reports.append((p.stem, r))
         return [r for _, r in reports]
 
-    def review_by_id(self, rid: str) -> tuple[str, ReviewReport] | None:
-        p = self.reviews_dir / f"{rid}.json"
-        if not p.exists():
-            return None
-        return rid, ReviewReport.model_validate_json(p.read_text())
-
     def reset(self) -> None:
         """Wipe the store (demo/tests)."""
         self._cache.clear()

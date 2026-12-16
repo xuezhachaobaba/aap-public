@@ -5,11 +5,6 @@ An "arbitration run" is a JSONL file with one ``{"case_id", "verdict",
 never feeds anything back to the arbiter: agreement is measured against the
 expected verdicts derived from the rules.  A second run by the same or a
 different model can be scored identically, giving run-to-run consistency.
-
-``LLMArbiter`` also provides an optional OpenAI-compatible remote mode
-(``AAP_LLM_ARBITER_URL``) so the same protocol can be replayed against any
-model endpoint; the committed results in ``demos/`` were produced by the
-GLM-5.3 agent operating the harness in manual mode.
 """
 
 from __future__ import annotations
@@ -76,33 +71,4 @@ def consistency(run_a: dict, run_b: dict) -> float:
     return sum(a[k] == b[k] for k in shared) / len(shared)
 
 
-class LLMArbiter:
-    """Optional remote arbitrator against an OpenAI-compatible endpoint.
-
-    Kept out of the arbitration service itself: an LLM arbiter is *evidence*
-    for R6 discussions, not a replacement for the deterministic router.
-    """
-
-    def __init__(self, base_url: str, model: str, api_key: str | None = None):
-        self.base_url = base_url.rstrip("/")
-        self.model = model
-        self.api_key = api_key
-
-    def judge(self, case_prompt: str) -> dict:
-        import urllib.request
-
-        body = json.dumps({
-            "model": self.model,
-            "messages": [{"role": "user", "content": case_prompt}],
-            "temperature": 0,
-        }).encode()
-        req = urllib.request.Request(
-            f"{self.base_url}/chat/completions", data=body,
-            headers={"Content-Type": "application/json",
-                     **({"Authorization": f"Bearer {self.api_key}"} if self.api_key else {})})
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            content = json.load(resp)["choices"][0]["message"]["content"]
-        return json.loads(content[content.index("{"): content.rindex("}") + 1])
-
-
-__all__ = ["load_cases", "score_answers", "consistency", "LLMArbiter"]
+__all__ = ["load_cases", "score_answers", "consistency"]

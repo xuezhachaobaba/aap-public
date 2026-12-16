@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .models import Artifact, MetricFilter, Query, SortKey
+from .models import Artifact, Query, SortKey
 from .registry import Registry
 
 

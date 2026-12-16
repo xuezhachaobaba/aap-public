@@ -17,7 +17,6 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from enum import Enum
-import re
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
@@ -192,10 +191,6 @@ class MetricReport(StrictModel):
     @property
     def has_uncertainty(self) -> bool:
         return self.ci_low is not None and self.ci_high is not None
-
-    @property
-    def metric_key(self) -> str:
-        return f"{self.benchmark}/{self.metric}"
 
     def environment_summary(self) -> dict[str, str]:
         """Comparable view of the declared environment, for cross-checks."""

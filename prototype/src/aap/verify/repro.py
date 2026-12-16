@@ -38,15 +38,6 @@ def _pitfall_hints(artifact: Artifact, failure_text: str) -> list[dict]:
         return []
     return artifact.guide.matches(failure_text)
 
-def _required_datasets(artifact: Artifact) -> list:
-    """Datasets the contract depends on: explicit ids, else all eval-role ones."""
-    ids = artifact.repro.requires_datasets if artifact.repro else []
-    if ids:
-        by_id = {d.id: d for d in artifact.eval_datasets()}
-        return [by_id[i] for i in ids if i in by_id]
-    return artifact.eval_datasets()
-
-
 DEFAULT_MAX_TOLERANCE = 0.05
 
 

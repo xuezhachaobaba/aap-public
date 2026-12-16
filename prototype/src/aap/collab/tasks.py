@@ -80,13 +80,6 @@ class TaskGraph:
             and all(d in done_ids for d in t.depends_on)
         ]
 
-    def frontier_status(self) -> str:
-        counts: dict[TaskStatus, int] = {}
-        for t in self.tasks:
-            counts[t.status] = counts.get(t.status, 0) + 1
-        return ", ".join(f"{s.value}={n}" for s, n in sorted(counts.items(), key=lambda kv: kv[0].value))
-
-
 class Planner:
     """Template-based decomposition.
 
