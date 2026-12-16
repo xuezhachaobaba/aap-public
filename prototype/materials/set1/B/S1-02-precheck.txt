@@ -1,0 +1,21 @@
+AAP 预审报告 — effnet-mini-2026 (aap:9c4d7108d2de2510)
+最终路由: minor-revision   L2 已验证: 是
+
+[L1] minor-revision
+  ✓ metric-uncertainty: all multi-seed metrics report CI
+  ✓ reproducibility-readiness: performance claims are repro-ready
+  ✓ asset-resolution: 1 asset(s) resolve and verify
+  ✓ citation-resolution: 0 citation(s) resolve locally
+  ✓ metric-key-uniqueness: metric keys unique
+  △ limitations-declared: no limitations declared
+
+[L2] accept
+  ✓ repro-run: exit=0 in 0.016s
+  ✓ repro-metrics-format: parsed 1 metric(s)
+  ✓ repro-match::toyimgnet/top1_acc: reported=85.5 reproduced=85.5 rel_delta=0.0000 tol=0.01
+  ✓ repro-consistency: all expectations within tolerance
+
+[L3] minor-revision
+  ✓ ci-sanity::toyimgnet/top1_acc: value=85.5 ci=[85.1, 85.9]
+  ✗ sota::toyimgnet/top1_acc: SOTA falsified by [('ghost-mini-2026', 86.0), ('vit-mini-2026', 86.2)]
+  ✓ citation-consistency: reproduces citations are numerically consistent

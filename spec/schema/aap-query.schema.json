@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "AssetType": {
+      "enum": [
+        "code",
+        "weights",
+        "dataset",
+        "env",
+        "repro-script",
+        "doc",
+        "run-record",
+        "other"
+      ],
+      "title": "AssetType",
+      "type": "string"
+    },
+    "Comparator": {
+      "enum": [
+        "eq",
+        "gt",
+        "gte",
+        "lt",
+        "lte"
+      ],
+      "title": "Comparator",
+      "type": "string"
+    },
+    "MetricFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": {
+          "title": "Benchmark",
+          "type": "string"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "op": {
+          "$ref": "#/$defs/Comparator",
+          "default": "gte"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "benchmark",
+        "metric",
+        "value"
+      ],
+      "title": "MetricFilter",
+      "type": "object"
+    },
+    "SortKey": {
+      "enum": [
+        "relevance",
+        "metric-value",
+        "newest"
+      ],
+      "title": "SortKey",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A machine-readable literature query.",
+  "properties": {
+    "text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Text"
+    },
+    "domain": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Domain"
+    },
+    "keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Keywords",
+      "type": "array"
+    },
+    "metric_filters": {
+      "items": {
+        "$ref": "#/$defs/MetricFilter"
+      },
+      "title": "Metric Filters",
+      "type": "array"
+    },
+    "requires_assets": {
+      "items": {
+        "$ref": "#/$defs/AssetType"
+      },
+      "title": "Requires Assets",
+      "type": "array"
+    },
+    "verified_only": {
+      "default": false,
+      "title": "Verified Only",
+      "type": "boolean"
+    },
+    "min_verification": {
+      "default": 0,
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "title": "Min Verification",
+      "type": "integer"
+    },
+    "exclude_superseded": {
+      "default": false,
+      "title": "Exclude Superseded",
+      "type": "boolean"
+    },
+    "sort_by": {
+      "$ref": "#/$defs/SortKey",
+      "default": "relevance"
+    },
+    "limit": {
+      "default": 20,
+      "maximum": 500,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    }
+  },
+  "title": "AAP Structured Query DSL (Layer 2)",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aap.dev/schemas/v1/aap-query.schema.json"
+}

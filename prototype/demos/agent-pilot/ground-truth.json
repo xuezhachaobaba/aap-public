@@ -1,0 +1,162 @@
+[
+ {
+  "task_id": 1,
+  "key": "pwc.time-series-forecasting.ettm1-192-multivariate/mse",
+  "best_model": "xpatch",
+  "best_value": 0.315,
+  "claimer": "mole-dlinear",
+  "claim_holds": false
+ },
+ {
+  "task_id": 2,
+  "key": "pwc.video-super-resolution.msu-video-upscalers-quality-enhancement/ssim",
+  "best_model": "lgfn",
+  "best_value": 0.939,
+  "claimer": "esrgan",
+  "claim_holds": false
+ },
+ {
+  "task_id": 3,
+  "key": "pwc.video-based-generative-performance-benchmarking.videoinstruct/consistency",
+  "best_model": "videogpt",
+  "best_value": 3.39,
+  "claimer": "llama-vid-13b-2-token",
+  "claim_holds": false
+ },
+ {
+  "task_id": 4,
+  "key": "pwc.visual-place-recognition.tokyo247/recall-10",
+  "best_model": "pair-vpr-p",
+  "best_value": 100.0,
+  "claimer": "fol",
+  "claim_holds": false
+ },
+ {
+  "task_id": 5,
+  "key": "pwc.unsupervised-domain-adaptation.vehicleid-to-veri-wild-large/r-5",
+  "best_model": "core-reid-v2",
+  "best_value": 79.8,
+  "claimer": "core-reid-v2-tiny",
+  "claim_holds": false
+ },
+ {
+  "task_id": 6,
+  "key": "pwc.temporal-action-localization.thumos-14/map-iou-0-3",
+  "best_model": "adatad-videomaev2-giant",
+  "best_value": 89.7,
+  "claimer": "tsp",
+  "claim_holds": false
+ },
+ {
+  "task_id": 7,
+  "key": "pwc.image-editing.imgedit-data/hybrid",
+  "best_model": "uniworld-v1",
+  "best_value": 2.96,
+  "claimer": "instruct-pix2pix",
+  "claim_holds": false
+ },
+ {
+  "task_id": 8,
+  "key": "pwc.3d-hand-pose-estimation.freihand/pa-mpjpe",
+  "best_model": "hand4whole",
+  "best_value": 7.7,
+  "claimer": "wilor",
+  "claim_holds": false
+ },
+ {
+  "task_id": 9,
+  "key": "pwc.visual-question-answering-vqa.iconqa/reasoning-mea",
+  "best_model": "top-down",
+  "best_value": 99.46,
+  "claimer": "ban",
+  "claim_holds": false
+ },
+ {
+  "task_id": 10,
+  "key": "pwc.time-series-forecasting.ettm1-96-multivariate/mse",
+  "best_model": "xpatch",
+  "best_value": 0.275,
+  "claimer": "mole-dlinear",
+  "claim_holds": false
+ },
+ {
+  "task_id": 11,
+  "key": "pwc.video-frame-interpolation.vimeo90k/psnr",
+  "best_model": "ema-vfi",
+  "best_value": 36.64,
+  "claimer": "cure",
+  "claim_holds": false
+ },
+ {
+  "task_id": 12,
+  "key": "pwc.video-based-generative-performance-benchmarking.videoinstruct/detail-orientation",
+  "best_model": "pllava-34b",
+  "best_value": 3.2,
+  "claimer": "video-chatgpt",
+  "claim_holds": false
+ },
+ {
+  "task_id": 13,
+  "key": "pwc.semantic-segmentation.s3dis-area5/macc",
+  "best_model": "ptv3-ppt",
+  "best_value": 80.1,
+  "claimer": "repsurf-u",
+  "claim_holds": false
+ },
+ {
+  "task_id": 14,
+  "key": "pwc.time-series-forecasting.etth1-720-univariate/mae",
+  "best_model": "nlinear",
+  "best_value": 0.226,
+  "claimer": "patchtst-64",
+  "claim_holds": false
+ },
+ {
+  "task_id": 15,
+  "key": "pwc.few-shot-text-classification.raft/nis",
+  "best_model": "human-crowdsourced",
+  "best_value": 0.857,
+  "claimer": "plurality-class",
+  "claim_holds": false
+ },
+ {
+  "task_id": 16,
+  "key": "pwc.node-classification.cora-3/accuracy",
+  "best_model": "truncated-krylov",
+  "best_value": 81.92,
+  "claimer": "gat",
+  "claim_holds": false
+ },
+ {
+  "task_id": 17,
+  "key": "pwc.unsupervised-domain-adaptation.market-to-duke/rank-10",
+  "best_model": "core-reid",
+  "best_value": 94.4,
+  "claimer": "mmt",
+  "claim_holds": false
+ },
+ {
+  "task_id": 18,
+  "key": "pwc.image-editing.imgedit-data/overall",
+  "best_model": "bagel-nhr-edit",
+  "best_value": 3.39,
+  "claimer": "bagel",
+  "claim_holds": false
+ },
+ {
+  "task_id": 19,
+  "key": "pwc.rgb-salient-object-detection.davis-s/f-measure",
+  "best_model": "birefnet-hrsod-uhrsd",
+  "best_value": 0.98,
+  "claimer": "pgnet",
+  "claim_holds": false
+ },
+ {
+  "task_id": 20,
+  "key": "pwc.medical-image-segmentation.kvasir-seg/max-e-measure",
+  "best_model": "caranet",
+  "best_value": 0.968,
+  "claimer": "comma-res2net-50",
+  "claim_holds": false
+ }
+]

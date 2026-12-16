@@ -1,0 +1,1603 @@
+{
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "description": "A human or agent author. AAP assumes mixed human/agent authorship.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "default": "human",
+          "enum": [
+            "human",
+            "agent"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "orcid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orcid"
+        },
+        "agent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Id"
+        },
+        "contribution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contribution"
+        },
+        "principal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PrincipalRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GenerationBlock"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^a[0-9]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/AssetType"
+        },
+        "uri": {
+          "examples": [
+            "inline:",
+            "https://github.com/...",
+            "doi:10.5281/zenodo.1"
+          ],
+          "title": "Uri",
+          "type": "string"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-fA-F]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "run_record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunRecordDetail"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "uri"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "AssetType": {
+      "enum": [
+        "code",
+        "weights",
+        "dataset",
+        "env",
+        "repro-script",
+        "doc",
+        "run-record",
+        "other"
+      ],
+      "title": "AssetType",
+      "type": "string"
+    },
+    "CitationRelation": {
+      "enum": [
+        "extends",
+        "uses-method",
+        "uses-dataset",
+        "reproduces",
+        "confirms",
+        "contradicts",
+        "compares-with"
+      ],
+      "title": "CitationRelation",
+      "type": "string"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^c[0-9]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/ClaimType"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricReport"
+          },
+          "title": "Metrics",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "sota": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sota"
+        },
+        "sota_scope": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Sota Scope",
+          "type": "object"
+        },
+        "responsible": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Responsible"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "statement"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimType": {
+      "enum": [
+        "performance",
+        "capability",
+        "ablation",
+        "theoretical",
+        "safety",
+        "fairness"
+      ],
+      "title": "ClaimType",
+      "type": "string"
+    },
+    "DataAccessAuth": {
+      "additionalProperties": false,
+      "description": "How to request access for ``application-required`` datasets (v1.3).\n\nRequests are typed protocol messages from an agent identity; grants are\nrecorded in a :class:`aap.trust.data_access.DataGrantLedger` and become\npart of L2 evidence (scope, expiry, nonce).",
+      "properties": {
+        "kind": {
+          "const": "token-on-request",
+          "default": "token-on-request",
+          "title": "Kind",
+          "type": "string"
+        },
+        "apply_to": {
+          "examples": [
+            "mailto:data@example.org",
+            "aap-agent:steward#1234"
+          ],
+          "title": "Apply To",
+          "type": "string"
+        },
+        "scope": {
+          "default": "reproduction of the declaring artifact only",
+          "title": "Scope",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "apply_to"
+      ],
+      "title": "DataAccessAuth",
+      "type": "object"
+    },
+    "DatasetAvailability": {
+      "enum": [
+        "embedded",
+        "downloadable",
+        "api",
+        "application-required",
+        "restricted"
+      ],
+      "title": "DatasetAvailability",
+      "type": "string"
+    },
+    "DatasetDeclaration": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^d[0-9]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "default": "eval",
+          "enum": [
+            "train",
+            "eval",
+            "aux"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "availability": {
+          "$ref": "#/$defs/DatasetAvailability"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "inline:",
+            "https://…",
+            "doi:10.5281/…"
+          ],
+          "title": "Location"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-fA-F]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "auth": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DataAccessAuth"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatasetManifest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "availability"
+      ],
+      "title": "DatasetDeclaration",
+      "type": "object"
+    },
+    "DatasetManifest": {
+      "additionalProperties": false,
+      "description": "Content anchor for datasets whose payload is not exposed.\n\nPins *which* dataset a claim refers to even when bytes cannot be shipped:\ncryptographic schemes (HE/TEE) verify computation over ciphertexts, not\ndataset identity — the manifest is where identity lives.",
+      "properties": {
+        "content_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "curator": {
+          "examples": [
+            "hospital-x data stewardship office"
+          ],
+          "title": "Curator",
+          "type": "string"
+        },
+        "n_items": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Items"
+        },
+        "attestation_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "https://…/manifest.sig"
+          ],
+          "title": "Attestation Ref"
+        }
+      },
+      "required": [
+        "content_hash",
+        "curator"
+      ],
+      "title": "DatasetManifest",
+      "type": "object"
+    },
+    "EnvironmentBlock": {
+      "additionalProperties": false,
+      "description": "Typed environment declaration (v1.6 §4.8): software / hardware /\nmeasurement.  A *declarative* evidence block — it raises the cost of\nfabrication and makes contradictions machine-checkable; it is not a proof\nthat the declared environment produced the numbers.",
+      "properties": {
+        "software": {
+          "$ref": "#/$defs/EnvironmentSoftware"
+        },
+        "hardware": {
+          "$ref": "#/$defs/EnvironmentHardware"
+        },
+        "measurement": {
+          "$ref": "#/$defs/EnvironmentMeasurement"
+        }
+      },
+      "title": "EnvironmentBlock",
+      "type": "object"
+    },
+    "EnvironmentHardware": {
+      "additionalProperties": false,
+      "description": "Hardware/firmware configuration.  Hardware-produced results SHOULD\ndeclare at least ``model`` and ``firmware_version`` — firmware version is\nthe hardware analogue of a dependency lockfile.",
+      "properties": {
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "firmware_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Firmware Version"
+        },
+        "driver": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Driver"
+        },
+        "accelerator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accelerator"
+        }
+      },
+      "title": "EnvironmentHardware",
+      "type": "object"
+    },
+    "EnvironmentMeasurement": {
+      "additionalProperties": false,
+      "description": "How the data was produced (procedure, sensor) — declared, not proven.",
+      "properties": {
+        "procedure_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Procedure Ref"
+        },
+        "sensor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sensor"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "EnvironmentMeasurement",
+      "type": "object"
+    },
+    "EnvironmentSoftware": {
+      "additionalProperties": false,
+      "properties": {
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/SoftwarePackage"
+          },
+          "title": "Packages",
+          "type": "array"
+        },
+        "lockfile_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "asset URN of the lockfile",
+          "title": "Lockfile Ref"
+        },
+        "container_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "sha256:1f2e…"
+          ],
+          "title": "Container Digest"
+        }
+      },
+      "title": "EnvironmentSoftware",
+      "type": "object"
+    },
+    "EthicsStatement": {
+      "additionalProperties": false,
+      "properties": {
+        "ethics_review": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ethics Review"
+        },
+        "dual_use": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dual Use"
+        },
+        "data_governance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data Governance"
+        },
+        "co2_kg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Co2 Kg"
+        }
+      },
+      "title": "EthicsStatement",
+      "type": "object"
+    },
+    "GenerationBlock": {
+      "additionalProperties": false,
+      "description": "How an agent author's content was produced (v1.7 §4.9).\n\nAnchored on the *Actor*, never on the envelope: generation is a spectrum\n(purely human, human-guided, agent-executed, mixed teams) and the field's\npresence-or-absence encodes it — a purely human artifact has no agent\nauthors and therefore no generation blocks.  Deliberately NOT a boolean\n``is_ai_generated`` (lossy and unverifiable); deliberately declarative,\nsame evidence family as EnvironmentBlock/run-record: it states \"how the\ncontent was written\", raises fabrication cost, and proves nothing.",
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Version"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "template_urn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "aap:prompt/reproduce.artifact@1"
+          ],
+          "title": "Template Urn"
+        },
+        "generated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generated At"
+        }
+      },
+      "required": [
+        "model_id"
+      ],
+      "title": "GenerationBlock",
+      "type": "object"
+    },
+    "Guide": {
+      "additionalProperties": false,
+      "description": "Typed procedural guidance for agents (v1.4) — reading order,\nprerequisites, known pitfalls.  Everything here is content: AID-covered,\nL1-shape-checked, and explicitly *never* routing-relevant.  Free-form\nprompts-to-the-verifier are deliberately out of the envelope; agents are\ndriven by protocol-side prompt templates (:mod:`aap.prompts`) that render\nauthor fields inside untrusted-data markers.",
+      "properties": {
+        "reading_path": {
+          "description": "ordered URNs: which claim/method/asset to read first",
+          "items": {
+            "type": "string"
+          },
+          "title": "Reading Path",
+          "type": "array"
+        },
+        "prerequisites": {
+          "items": {
+            "$ref": "#/$defs/Prerequisite"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "pitfalls": {
+          "items": {
+            "$ref": "#/$defs/GuidePitfall"
+          },
+          "title": "Pitfalls",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "processing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GuideProcessing"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Guide",
+      "type": "object"
+    },
+    "GuidePitfall": {
+      "additionalProperties": false,
+      "description": "A matchable failure signature plus what the author knows about it.\n\nPitfalls are *data*: L2 may attach them as diagnostic hints when a run\nfails with a matching symptom, but they never change a check status —\na hint is not an exemption.",
+      "properties": {
+        "phase": {
+          "default": "repro",
+          "enum": [
+            "install",
+            "data",
+            "repro",
+            "eval"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "symptom": {
+          "description": "substring that appears in stdout/stderr on failure",
+          "title": "Symptom",
+          "type": "string"
+        },
+        "cause": {
+          "title": "Cause",
+          "type": "string"
+        },
+        "workaround": {
+          "title": "Workaround",
+          "type": "string"
+        }
+      },
+      "required": [
+        "symptom",
+        "cause",
+        "workaround"
+      ],
+      "title": "GuidePitfall",
+      "type": "object"
+    },
+    "GuideProcessing": {
+      "additionalProperties": false,
+      "description": "Reading requirements (v1.7 §4.10) — facts about *this artifact*, never\nparameters for the reader.  A weak agent uses them to decide on its own\nwhether to chunk, delegate, or escalate; the envelope deliberately carries\nno default LLM settings (temperature, top_k, max_output, context_window)\n— those are reader policy, and author-suggested values would be a soft\ninjection channel (§5.4 invariants) and reader-property misplacement.",
+      "properties": {
+        "min_context_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "lower bound for faithfully processing guide + claims",
+          "title": "Min Context Tokens"
+        },
+        "required_skills": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Skills",
+          "type": "array"
+        }
+      },
+      "title": "GuideProcessing",
+      "type": "object"
+    },
+    "MethodComponent": {
+      "additionalProperties": false,
+      "description": "A reusable module. ``interface`` is a machine-checkable call signature.",
+      "properties": {
+        "id": {
+          "pattern": "^m[0-9]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "interface": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "encode(x: Tensor[bs,3,224,224]) -> Tensor[bs,d]"
+          ],
+          "title": "Interface"
+        },
+        "entrypoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "pkg.methods:Encoder.encode"
+          ],
+          "title": "Entrypoint"
+        },
+        "hyperparams": {
+          "additionalProperties": true,
+          "title": "Hyperparams",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ],
+      "title": "MethodComponent",
+      "type": "object"
+    },
+    "MetricReport": {
+      "additionalProperties": false,
+      "description": "A single measured number with enough context to be compared.\n\nThis is the field that outlaws \"achieves SOTA on several datasets\":\na metric without benchmark, indicator, and uncertainty is rejected at L1.",
+      "properties": {
+        "benchmark": {
+          "examples": [
+            "imagenet-1k",
+            "glue-mnli",
+            "math-500"
+          ],
+          "title": "Benchmark",
+          "type": "string"
+        },
+        "metric": {
+          "examples": [
+            "top1_acc",
+            "params_m",
+            "f1"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "dataset_doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dataset Doi"
+        },
+        "ci_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ci Low"
+        },
+        "ci_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ci High"
+        },
+        "n_seeds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Seeds"
+        },
+        "higher_is_better": {
+          "default": true,
+          "title": "Higher Is Better",
+          "type": "boolean"
+        },
+        "environment": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/EnvironmentBlock"
+            }
+          ],
+          "title": "Environment"
+        }
+      },
+      "required": [
+        "benchmark",
+        "metric",
+        "value"
+      ],
+      "title": "MetricReport",
+      "type": "object"
+    },
+    "Prerequisite": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "default": "env",
+          "enum": [
+            "env",
+            "skill",
+            "access",
+            "hardware"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "detail"
+      ],
+      "title": "Prerequisite",
+      "type": "object"
+    },
+    "PrincipalRef": {
+      "additionalProperties": false,
+      "description": "The human principal behind an agent author (v1.6 §4.7).\n\nAccountability anchor, not liability transfer: the principal is who signs\noff on the agent's declarations (see trust.attestation) — academic\nresponsibility still follows human authors and institutional policy.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "orcid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orcid"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PrincipalRef",
+      "type": "object"
+    },
+    "ReproResources": {
+      "additionalProperties": false,
+      "description": "Declared resource prerequisites of the reproduction contract (v1.7 §5.3).\n\nDeclarative, not enforced: a verifier that *knows* its own capacity and\ncannot satisfy a declared dimension follows the existing\n\"execution impossible\" semantics (unsupported → needs-human); a verifier\nwithout capacity information proceeds as before.  No new routing exit.",
+      "properties": {
+        "vram_gb": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vram Gb"
+        },
+        "cpu_ram_gb": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpu Ram Gb"
+        },
+        "gpus": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gpus"
+        },
+        "disk_gb": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disk Gb"
+        }
+      },
+      "title": "ReproResources",
+      "type": "object"
+    },
+    "ReproSpec": {
+      "additionalProperties": false,
+      "description": "The reproduction contract: what to run and what numbers to expect.",
+      "properties": {
+        "command": {
+          "examples": [
+            [
+              "python",
+              "repro.py"
+            ]
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Command",
+          "type": "array"
+        },
+        "entrypoint_asset": {
+          "title": "Entrypoint Asset",
+          "type": "string"
+        },
+        "timeout_s": {
+          "default": 120,
+          "maximum": 3600,
+          "minimum": 1,
+          "title": "Timeout S",
+          "type": "integer"
+        },
+        "expect_metrics": {
+          "description": "metric names the run must print as JSON",
+          "items": {
+            "type": "string"
+          },
+          "title": "Expect Metrics",
+          "type": "array"
+        },
+        "tolerance": {
+          "default": 0.01,
+          "description": "max |reproduced - reported| / max(|reported|, 1e-9)",
+          "exclusiveMinimum": 0,
+          "title": "Tolerance",
+          "type": "number"
+        },
+        "venue": {
+          "default": "local-sandbox",
+          "enum": [
+            "local-sandbox",
+            "api",
+            "tee-enclave",
+            "he-pipeline"
+          ],
+          "title": "Venue",
+          "type": "string"
+        },
+        "requires_datasets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires Datasets",
+          "type": "array"
+        },
+        "resources": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReproResources"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "command",
+        "entrypoint_asset",
+        "expect_metrics"
+      ],
+      "title": "ReproSpec",
+      "type": "object"
+    },
+    "RunRecordDetail": {
+      "additionalProperties": false,
+      "description": "Typed payload of a ``run-record`` asset (v1.6 §4.8).\n\nDeclarative evidence: logs, seeds, timestamps and a run-time environment\nsnapshot.  Fabricable by design — its protocol value is (a) raising the\ncost of fabrication and (b) leaving machine-checkable contradictions via\nthe L1 ``run-record-consistency`` cross-check.",
+      "properties": {
+        "environment_ref": {
+          "description": "\"benchmark/metric\" key of the metric whose declared environment this run used",
+          "title": "Environment Ref",
+          "type": "string"
+        },
+        "config_digest": {
+          "description": "digest of the run configuration",
+          "title": "Config Digest",
+          "type": "string"
+        },
+        "rng_seeds": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Rng Seeds",
+          "type": "array"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started At"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "env_snapshot": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Env Snapshot",
+          "type": "object"
+        }
+      },
+      "required": [
+        "environment_ref",
+        "config_digest"
+      ],
+      "title": "RunRecordDetail",
+      "type": "object"
+    },
+    "SemanticCitation": {
+      "additionalProperties": false,
+      "description": "A citation anchored to a piece of another artifact, not its title page.",
+      "properties": {
+        "target": {
+          "description": "URN: aap:<aid>[#claim=c1|#method=m1|#asset=a1]",
+          "title": "Target",
+          "type": "string"
+        },
+        "relation": {
+          "$ref": "#/$defs/CitationRelation"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "target",
+        "relation"
+      ],
+      "title": "SemanticCitation",
+      "type": "object"
+    },
+    "SoftwarePackage": {
+      "additionalProperties": false,
+      "description": "One pinned dependency of the producing environment (v1.6 §4.8).",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "SoftwarePackage",
+      "type": "object"
+    },
+    "UsagePolicy": {
+      "additionalProperties": false,
+      "description": "Machine-consumption policy declaration (v1.7 §4.12).\n\nLicenses bound humans and law; this binds machine use (training,\nredistribution).  It is the author's declaration — acceptance and\nenforcement belong to venues and deployments, violation detection is out\nof protocol, and the field never participates in routing.  An *absent*\npolicy MUST NOT be read as ``allow``: the default reading is ``ask``.",
+      "properties": {
+        "machine_training": {
+          "default": "ask",
+          "enum": [
+            "allow",
+            "deny",
+            "ask"
+          ],
+          "title": "Machine Training",
+          "type": "string"
+        },
+        "redistribution": {
+          "default": "ask",
+          "enum": [
+            "allow",
+            "deny",
+            "ask",
+            "inherit-license"
+          ],
+          "title": "Redistribution",
+          "type": "string"
+        }
+      },
+      "title": "UsagePolicy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The AAP artifact envelope (``aap-artifact/1.0``).",
+  "properties": {
+    "schema_id": {
+      "const": "aap-artifact/1.0",
+      "default": "aap-artifact/1.0",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "slug": {
+      "examples": [
+        "effnet-lite-v2"
+      ],
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "title": "Slug",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "abstract_human": {
+      "description": "human-readable abstract; optional in the far future",
+      "title": "Abstract Human",
+      "type": "string"
+    },
+    "domain": {
+      "examples": [
+        "cv.classification",
+        "nlp.reasoning"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "research_problem": {
+      "title": "Research Problem",
+      "type": "string"
+    },
+    "contributions": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Contributions",
+      "type": "array"
+    },
+    "authors": {
+      "items": {
+        "$ref": "#/$defs/Actor"
+      },
+      "minItems": 1,
+      "title": "Authors",
+      "type": "array"
+    },
+    "keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Keywords",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "minItems": 1,
+      "title": "Claims",
+      "type": "array"
+    },
+    "methods": {
+      "items": {
+        "$ref": "#/$defs/MethodComponent"
+      },
+      "title": "Methods",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "minItems": 1,
+      "title": "Assets",
+      "type": "array"
+    },
+    "repro": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReproSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/SemanticCitation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "datasets": {
+      "items": {
+        "$ref": "#/$defs/DatasetDeclaration"
+      },
+      "title": "Datasets",
+      "type": "array"
+    },
+    "guide": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Guide"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "ethics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EthicsStatement"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "license": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "License"
+    },
+    "version": {
+      "default": "1.0.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "evidence_provenance": {
+      "default": "submission",
+      "enum": [
+        "submission",
+        "external-evidence"
+      ],
+      "title": "Evidence Provenance",
+      "type": "string"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    },
+    "usage_policy": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UsagePolicy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "slug",
+    "title",
+    "abstract_human",
+    "domain",
+    "research_problem",
+    "contributions",
+    "authors",
+    "claims",
+    "assets"
+  ],
+  "title": "AAP Artifact Envelope (Layer 1)",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aap.dev/schemas/v1/aap-artifact.schema.json"
+}

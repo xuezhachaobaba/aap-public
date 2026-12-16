@@ -1,0 +1,1716 @@
+{
+  "schema": "aap-exchange-demo/1",
+  "issue": "https://gitee.com/rivercrab3/aap/issues/IKVQWI",
+  "recorded_at": "2026-11-16T17:02:50.163551+00:00",
+  "entrypoint": "aap.workflow.run_exchange; same public workflow as aap exchange",
+  "command": [
+    "/mnt/hdd/students/xzz/aap/prototype/../scratch/ikvqwi-workflow/.venv/bin/python",
+    "scripts/run_exchange_demo.py",
+    "--workspace",
+    "../scratch/ikvqwi-workflow/demo-v1",
+    "--output",
+    "demos/exchange-workflow-v1.json"
+  ],
+  "snapshot": {
+    "git_head": "36f33292b540799d79f3c850c1fd8ed6608d990c",
+    "spec": "v1.7",
+    "prototype": "0.7.0",
+    "source_sha256": {
+      "prototype/src/aap/workflow.py": "87cbe82b711e7037d910bd445b61291686febffb40e2288fb16fc290ac52d492",
+      "prototype/src/aap/cli.py": "ba908361d7aaacdac1194570f5a183495b88dfa066d5bade0eb65d5ffce907d7",
+      "prototype/scripts/run_exchange_demo.py": "b0834ff3745a472bab2e54ea9e11a2705e115a2df607a661cf9a0d969a7788a2",
+      "prototype/materials/exchange-scenario-v1.json": "c9d0d8b716b1dfd90cdeae35e27b07daef7d43486804969beb09641e00f00da8"
+    }
+  },
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "aap": "0.7.0",
+      "pydantic": "2.14.3",
+      "typer": "0.29.1"
+    }
+  },
+  "limits": [
+    "Author-provided synthetic material, scripted identities and human actions; no real identity verification.",
+    "Discovery applies explicit Query rules; no learned interests or autonomous continuous push.",
+    "No reproduction executed, no verification conclusions or attestations, no scientific truth claim.",
+    "Single-writer local workflow; no production identity, permission or governance system."
+  ],
+  "runs": {
+    "unconfirmed": {
+      "schema": "aap-exchange-workflow/1",
+      "simulation": {
+        "identity": "self-declared; no real identity verification",
+        "human_actions": "explicit scripted inputs",
+        "recommendation": "explicit Query rules; no learned interests or continuous push"
+      },
+      "drafts": {
+        "0a6f129420f91ec37b49ae6c79ee6a14decadb990ae686b07e4be00f7357e64e": {
+          "draft_id": "0a6f129420f91ec37b49ae6c79ee6a14decadb990ae686b07e4be00f7357e64e",
+          "material": {
+            "provided_by": {
+              "name": "合成示例作者甲（脚本角色）",
+              "orcid": null
+            },
+            "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+            "fields": {
+              "slug": "synthetic-threshold-publication-v1",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+              "domain": "ml.classification",
+              "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+              "contributions": [
+                "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+              ],
+              "keywords": [
+                "synthetic",
+                "classifier"
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "unit": "fraction"
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ]
+                }
+              ],
+              "methods": [
+                {
+                  "id": "m1",
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+                }
+              ],
+              "assets": [
+                {
+                  "id": "a1",
+                  "type": "repro-script",
+                  "uri": "inline:repro.py",
+                  "license": "Apache-2.0",
+                  "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+                }
+              ],
+              "limitations": [
+                "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+              ],
+              "created_at": "2026-11-17T00:00:00+08:00"
+            },
+            "inline_contents": {
+              "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+            }
+          },
+          "gaps": [
+            {
+              "field": "authors",
+              "reason": "Field required"
+            },
+            {
+              "field": "claims.0.metrics.0.value",
+              "reason": "Field required"
+            }
+          ]
+        },
+        "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8": {
+          "draft_id": "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8",
+          "material": {
+            "provided_by": {
+              "name": "合成示例作者甲（脚本角色）",
+              "orcid": null
+            },
+            "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+            "fields": {
+              "slug": "synthetic-threshold-publication-v1",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+              "domain": "ml.classification",
+              "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+              "contributions": [
+                "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+              ],
+              "keywords": [
+                "synthetic",
+                "classifier"
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction"
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ]
+                }
+              ],
+              "methods": [
+                {
+                  "id": "m1",
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+                }
+              ],
+              "assets": [
+                {
+                  "id": "a1",
+                  "type": "repro-script",
+                  "uri": "inline:repro.py",
+                  "license": "Apache-2.0",
+                  "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+                }
+              ],
+              "limitations": [
+                "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+              ],
+              "created_at": "2026-11-17T00:00:00+08:00",
+              "authors": [
+                {
+                  "name": "合成示例作者甲（脚本角色）"
+                }
+              ],
+              "repro": {
+                "command": [
+                  "python",
+                  "repro.py"
+                ],
+                "entrypoint_asset": "a1",
+                "expect_metrics": [
+                  "synthetic-four/accuracy"
+                ],
+                "timeout_s": 10,
+                "tolerance": 0.01
+              }
+            },
+            "inline_contents": {
+              "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+            }
+          },
+          "gaps": []
+        }
+      },
+      "attention": [],
+      "steps": [
+        {
+          "step": 1,
+          "at": "2026-11-16T17:02:50.141291+00:00",
+          "kind": "scenario-input",
+          "inputs": {
+            "material": {
+              "provided_by": {
+                "name": "合成示例作者甲（脚本角色）",
+                "orcid": null
+              },
+              "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+              "fields": {
+                "slug": "synthetic-threshold-publication-v1",
+                "title": "合成固定阈值分类器：作者报告示例",
+                "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+                "domain": "ml.classification",
+                "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+                "contributions": [
+                  "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+                ],
+                "keywords": [
+                  "synthetic",
+                  "classifier"
+                ],
+                "claims": [
+                  {
+                    "id": "c1",
+                    "type": "performance",
+                    "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                    "metrics": [
+                      {
+                        "benchmark": "synthetic-four",
+                        "metric": "accuracy",
+                        "unit": "fraction"
+                      }
+                    ],
+                    "evidence": [
+                      "a1"
+                    ]
+                  }
+                ],
+                "methods": [
+                  {
+                    "id": "m1",
+                    "name": "固定阈值分类",
+                    "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+                  }
+                ],
+                "assets": [
+                  {
+                    "id": "a1",
+                    "type": "repro-script",
+                    "uri": "inline:repro.py",
+                    "license": "Apache-2.0",
+                    "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+                  }
+                ],
+                "limitations": [
+                  "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                  "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+                ],
+                "created_at": "2026-11-17T00:00:00+08:00"
+              },
+              "inline_contents": {
+                "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+              }
+            },
+            "author_completion": {
+              "authors": [
+                {
+                  "name": "合成示例作者甲（脚本角色）"
+                }
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction"
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ]
+                }
+              ],
+              "repro": {
+                "command": [
+                  "python",
+                  "repro.py"
+                ],
+                "entrypoint_asset": "a1",
+                "expect_metrics": [
+                  "synthetic-four/accuracy"
+                ],
+                "timeout_s": 10,
+                "tolerance": 0.01
+              }
+            },
+            "inline_completion": {},
+            "confirmation": {
+              "by": {
+                "name": "合成示例作者甲（脚本角色）",
+                "orcid": null
+              },
+              "confirmed": false
+            },
+            "owner": {
+              "name": "合成示例研究者乙（脚本角色）",
+              "orcid": null
+            },
+            "interest": {
+              "text": null,
+              "domain": "ml",
+              "keywords": [
+                "synthetic"
+              ],
+              "metric_filters": [
+                {
+                  "benchmark": "synthetic-four",
+                  "metric": "accuracy",
+                  "op": "gte",
+                  "value": 0.7
+                }
+              ],
+              "requires_assets": [],
+              "verified_only": false,
+              "min_verification": 0,
+              "exclude_superseded": false,
+              "sort_by": "relevance",
+              "limit": 20
+            },
+            "decision": "follow"
+          }
+        },
+        {
+          "step": 2,
+          "at": "2026-11-16T17:02:50.142114+00:00",
+          "kind": "draft-prepared",
+          "draft_id": "0a6f129420f91ec37b49ae6c79ee6a14decadb990ae686b07e4be00f7357e64e",
+          "gaps": [
+            {
+              "field": "authors",
+              "reason": "Field required"
+            },
+            {
+              "field": "claims.0.metrics.0.value",
+              "reason": "Field required"
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "at": "2026-11-16T17:02:50.142828+00:00",
+          "kind": "discovery",
+          "owner": {
+            "name": "合成示例研究者乙（脚本角色）",
+            "orcid": null
+          },
+          "interest": {
+            "text": null,
+            "domain": "ml",
+            "keywords": [
+              "synthetic"
+            ],
+            "metric_filters": [
+              {
+                "benchmark": "synthetic-four",
+                "metric": "accuracy",
+                "op": "gte",
+                "value": 0.7
+              }
+            ],
+            "requires_assets": [],
+            "verified_only": false,
+            "min_verification": 0,
+            "exclude_superseded": false,
+            "sort_by": "relevance",
+            "limit": 20
+          },
+          "recommendations": []
+        },
+        {
+          "step": 4,
+          "at": "2026-11-16T17:02:50.143775+00:00",
+          "kind": "draft-prepared",
+          "draft_id": "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8",
+          "gaps": []
+        },
+        {
+          "step": 5,
+          "at": "2026-11-16T17:02:50.144694+00:00",
+          "kind": "author-confirmation",
+          "by": {
+            "name": "合成示例作者甲（脚本角色）",
+            "orcid": null
+          },
+          "confirmed": false,
+          "result": {
+            "status": "awaiting-confirmation",
+            "draft_id": "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8"
+          }
+        },
+        {
+          "step": 6,
+          "at": "2026-11-16T17:02:50.145535+00:00",
+          "kind": "discovery",
+          "owner": {
+            "name": "合成示例研究者乙（脚本角色）",
+            "orcid": null
+          },
+          "interest": {
+            "text": null,
+            "domain": "ml",
+            "keywords": [
+              "synthetic"
+            ],
+            "metric_filters": [
+              {
+                "benchmark": "synthetic-four",
+                "metric": "accuracy",
+                "op": "gte",
+                "value": 0.7
+              }
+            ],
+            "requires_assets": [],
+            "verified_only": false,
+            "min_verification": 0,
+            "exclude_superseded": false,
+            "sort_by": "relevance",
+            "limit": 20
+          },
+          "recommendations": []
+        },
+        {
+          "step": 7,
+          "at": "2026-11-16T17:02:50.146420+00:00",
+          "kind": "owner-choice-withheld",
+          "decision": "follow",
+          "reason": "the current draft is not a published recommendation for this owner"
+        }
+      ],
+      "reputation_source": "empty scenario ledger",
+      "artifact_reputation": [],
+      "registry": {
+        "root": "/mnt/hdd/students/xzz/aap/scratch/ikvqwi-workflow/demo-v1/unconfirmed/registry",
+        "artifacts": [],
+        "reviews": []
+      }
+    },
+    "declined": {
+      "schema": "aap-exchange-workflow/1",
+      "simulation": {
+        "identity": "self-declared; no real identity verification",
+        "human_actions": "explicit scripted inputs",
+        "recommendation": "explicit Query rules; no learned interests or continuous push"
+      },
+      "drafts": {
+        "0a6f129420f91ec37b49ae6c79ee6a14decadb990ae686b07e4be00f7357e64e": {
+          "draft_id": "0a6f129420f91ec37b49ae6c79ee6a14decadb990ae686b07e4be00f7357e64e",
+          "material": {
+            "provided_by": {
+              "name": "合成示例作者甲（脚本角色）",
+              "orcid": null
+            },
+            "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+            "fields": {
+              "slug": "synthetic-threshold-publication-v1",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+              "domain": "ml.classification",
+              "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+              "contributions": [
+                "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+              ],
+              "keywords": [
+                "synthetic",
+                "classifier"
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "unit": "fraction"
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ]
+                }
+              ],
+              "methods": [
+                {
+                  "id": "m1",
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+                }
+              ],
+              "assets": [
+                {
+                  "id": "a1",
+                  "type": "repro-script",
+                  "uri": "inline:repro.py",
+                  "license": "Apache-2.0",
+                  "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+                }
+              ],
+              "limitations": [
+                "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+              ],
+              "created_at": "2026-11-17T00:00:00+08:00"
+            },
+            "inline_contents": {
+              "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+            }
+          },
+          "gaps": [
+            {
+              "field": "authors",
+              "reason": "Field required"
+            },
+            {
+              "field": "claims.0.metrics.0.value",
+              "reason": "Field required"
+            }
+          ]
+        },
+        "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8": {
+          "draft_id": "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8",
+          "material": {
+            "provided_by": {
+              "name": "合成示例作者甲（脚本角色）",
+              "orcid": null
+            },
+            "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+            "fields": {
+              "slug": "synthetic-threshold-publication-v1",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+              "domain": "ml.classification",
+              "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+              "contributions": [
+                "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+              ],
+              "keywords": [
+                "synthetic",
+                "classifier"
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction"
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ]
+                }
+              ],
+              "methods": [
+                {
+                  "id": "m1",
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+                }
+              ],
+              "assets": [
+                {
+                  "id": "a1",
+                  "type": "repro-script",
+                  "uri": "inline:repro.py",
+                  "license": "Apache-2.0",
+                  "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+                }
+              ],
+              "limitations": [
+                "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+              ],
+              "created_at": "2026-11-17T00:00:00+08:00",
+              "authors": [
+                {
+                  "name": "合成示例作者甲（脚本角色）"
+                }
+              ],
+              "repro": {
+                "command": [
+                  "python",
+                  "repro.py"
+                ],
+                "entrypoint_asset": "a1",
+                "expect_metrics": [
+                  "synthetic-four/accuracy"
+                ],
+                "timeout_s": 10,
+                "tolerance": 0.01
+              }
+            },
+            "inline_contents": {
+              "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+            }
+          },
+          "gaps": []
+        }
+      },
+      "attention": [],
+      "steps": [
+        {
+          "step": 1,
+          "at": "2026-11-16T17:02:50.148148+00:00",
+          "kind": "scenario-input",
+          "inputs": {
+            "material": {
+              "provided_by": {
+                "name": "合成示例作者甲（脚本角色）",
+                "orcid": null
+              },
+              "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+              "fields": {
+                "slug": "synthetic-threshold-publication-v1",
+                "title": "合成固定阈值分类器：作者报告示例",
+                "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+                "domain": "ml.classification",
+                "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+                "contributions": [
+                  "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+                ],
+                "keywords": [
+                  "synthetic",
+                  "classifier"
+                ],
+                "claims": [
+                  {
+                    "id": "c1",
+                    "type": "performance",
+                    "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                    "metrics": [
+                      {
+                        "benchmark": "synthetic-four",
+                        "metric": "accuracy",
+                        "unit": "fraction"
+                      }
+                    ],
+                    "evidence": [
+                      "a1"
+                    ]
+                  }
+                ],
+                "methods": [
+                  {
+                    "id": "m1",
+                    "name": "固定阈值分类",
+                    "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+                  }
+                ],
+                "assets": [
+                  {
+                    "id": "a1",
+                    "type": "repro-script",
+                    "uri": "inline:repro.py",
+                    "license": "Apache-2.0",
+                    "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+                  }
+                ],
+                "limitations": [
+                  "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                  "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+                ],
+                "created_at": "2026-11-17T00:00:00+08:00"
+              },
+              "inline_contents": {
+                "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+              }
+            },
+            "author_completion": {
+              "authors": [
+                {
+                  "name": "合成示例作者甲（脚本角色）"
+                }
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction"
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ]
+                }
+              ],
+              "repro": {
+                "command": [
+                  "python",
+                  "repro.py"
+                ],
+                "entrypoint_asset": "a1",
+                "expect_metrics": [
+                  "synthetic-four/accuracy"
+                ],
+                "timeout_s": 10,
+                "tolerance": 0.01
+              }
+            },
+            "inline_completion": {},
+            "confirmation": {
+              "by": {
+                "name": "合成示例作者甲（脚本角色）",
+                "orcid": null
+              },
+              "confirmed": true
+            },
+            "owner": {
+              "name": "合成示例研究者乙（脚本角色）",
+              "orcid": null
+            },
+            "interest": {
+              "text": null,
+              "domain": "ml",
+              "keywords": [
+                "synthetic"
+              ],
+              "metric_filters": [
+                {
+                  "benchmark": "synthetic-four",
+                  "metric": "accuracy",
+                  "op": "gte",
+                  "value": 0.7
+                }
+              ],
+              "requires_assets": [],
+              "verified_only": false,
+              "min_verification": 0,
+              "exclude_superseded": false,
+              "sort_by": "relevance",
+              "limit": 20
+            },
+            "decision": "decline"
+          }
+        },
+        {
+          "step": 2,
+          "at": "2026-11-16T17:02:50.148762+00:00",
+          "kind": "draft-prepared",
+          "draft_id": "0a6f129420f91ec37b49ae6c79ee6a14decadb990ae686b07e4be00f7357e64e",
+          "gaps": [
+            {
+              "field": "authors",
+              "reason": "Field required"
+            },
+            {
+              "field": "claims.0.metrics.0.value",
+              "reason": "Field required"
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "at": "2026-11-16T17:02:50.149403+00:00",
+          "kind": "discovery",
+          "owner": {
+            "name": "合成示例研究者乙（脚本角色）",
+            "orcid": null
+          },
+          "interest": {
+            "text": null,
+            "domain": "ml",
+            "keywords": [
+              "synthetic"
+            ],
+            "metric_filters": [
+              {
+                "benchmark": "synthetic-four",
+                "metric": "accuracy",
+                "op": "gte",
+                "value": 0.7
+              }
+            ],
+            "requires_assets": [],
+            "verified_only": false,
+            "min_verification": 0,
+            "exclude_superseded": false,
+            "sort_by": "relevance",
+            "limit": 20
+          },
+          "recommendations": []
+        },
+        {
+          "step": 4,
+          "at": "2026-11-16T17:02:50.150314+00:00",
+          "kind": "draft-prepared",
+          "draft_id": "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8",
+          "gaps": []
+        },
+        {
+          "step": 5,
+          "at": "2026-11-16T17:02:50.151565+00:00",
+          "kind": "author-confirmation",
+          "by": {
+            "name": "合成示例作者甲（脚本角色）",
+            "orcid": null
+          },
+          "confirmed": true,
+          "result": {
+            "status": "published",
+            "draft_id": "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8",
+            "aid": "aap:7a1328e7b28c566b"
+          }
+        },
+        {
+          "step": 6,
+          "at": "2026-11-16T17:02:50.152720+00:00",
+          "kind": "discovery",
+          "owner": {
+            "name": "合成示例研究者乙（脚本角色）",
+            "orcid": null
+          },
+          "interest": {
+            "text": null,
+            "domain": "ml",
+            "keywords": [
+              "synthetic"
+            ],
+            "metric_filters": [
+              {
+                "benchmark": "synthetic-four",
+                "metric": "accuracy",
+                "op": "gte",
+                "value": 0.7
+              }
+            ],
+            "requires_assets": [],
+            "verified_only": false,
+            "min_verification": 0,
+            "exclude_superseded": false,
+            "sort_by": "relevance",
+            "limit": 20
+          },
+          "recommendations": [
+            {
+              "aid": "aap:7a1328e7b28c566b",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "problem": {
+                "text": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+                "source": {
+                  "artifact_aid": "aap:7a1328e7b28c566b",
+                  "field": "research_problem"
+                }
+              },
+              "methods": [
+                {
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。",
+                  "source": "aap:7a1328e7b28c566b#method=m1"
+                }
+              ],
+              "reported_effects": [
+                {
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction",
+                      "dataset_doi": null,
+                      "ci_low": null,
+                      "ci_high": null,
+                      "n_seeds": null,
+                      "higher_is_better": true,
+                      "environment": {}
+                    }
+                  ],
+                  "source": "aap:7a1328e7b28c566b#claim=c1",
+                  "status": "author-reported"
+                }
+              ],
+              "match": {
+                "query": {
+                  "text": null,
+                  "domain": "ml",
+                  "keywords": [
+                    "synthetic"
+                  ],
+                  "metric_filters": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "op": "gte",
+                      "value": 0.7
+                    }
+                  ],
+                  "requires_assets": [],
+                  "verified_only": false,
+                  "min_verification": 0,
+                  "exclude_superseded": false,
+                  "sort_by": "relevance",
+                  "limit": 20
+                },
+                "matched_metrics": {
+                  "synthetic-four/accuracy": 0.75
+                },
+                "why": [
+                  "keywords=['synthetic']",
+                  "metrics={'synthetic-four/accuracy': 0.75}",
+                  "domain='ml.classification' matches 'ml' (exact or prefix)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "at": "2026-11-16T17:02:50.154009+00:00",
+          "kind": "owner-choice",
+          "owner": {
+            "name": "合成示例研究者乙（脚本角色）",
+            "orcid": null
+          },
+          "artifact_aid": "aap:7a1328e7b28c566b",
+          "decision": "decline",
+          "discovery_step": 6,
+          "verification": "not-requested"
+        }
+      ],
+      "reputation_source": "empty scenario ledger",
+      "artifact_reputation": [
+        {
+          "artifact_aid": "aap:7a1328e7b28c566b",
+          "score": 0.5,
+          "n_principals": 0,
+          "confirmed": 0,
+          "contradicted": 0,
+          "follower_reputation": []
+        }
+      ],
+      "registry": {
+        "root": "/mnt/hdd/students/xzz/aap/scratch/ikvqwi-workflow/demo-v1/declined/registry",
+        "artifacts": [
+          {
+            "aid": "aap:7a1328e7b28c566b",
+            "artifact": {
+              "schema_id": "aap-artifact/1.0",
+              "slug": "synthetic-threshold-publication-v1",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+              "domain": "ml.classification",
+              "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+              "contributions": [
+                "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+              ],
+              "authors": [
+                {
+                  "name": "合成示例作者甲（脚本角色）",
+                  "kind": "human",
+                  "orcid": null,
+                  "agent_id": null,
+                  "contribution": null,
+                  "principal": null,
+                  "generation": null
+                }
+              ],
+              "keywords": [
+                "synthetic",
+                "classifier"
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction",
+                      "dataset_doi": null,
+                      "ci_low": null,
+                      "ci_high": null,
+                      "n_seeds": null,
+                      "higher_is_better": true,
+                      "environment": {}
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ],
+                  "sota": null,
+                  "sota_scope": {},
+                  "responsible": null
+                }
+              ],
+              "methods": [
+                {
+                  "id": "m1",
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。",
+                  "interface": null,
+                  "entrypoint": null,
+                  "hyperparams": {}
+                }
+              ],
+              "assets": [
+                {
+                  "id": "a1",
+                  "type": "repro-script",
+                  "uri": "inline:repro.py",
+                  "license": "Apache-2.0",
+                  "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb",
+                  "version": null,
+                  "run_record": null
+                }
+              ],
+              "repro": {
+                "command": [
+                  "python",
+                  "repro.py"
+                ],
+                "entrypoint_asset": "a1",
+                "timeout_s": 10,
+                "expect_metrics": [
+                  "synthetic-four/accuracy"
+                ],
+                "tolerance": 0.01,
+                "venue": "local-sandbox",
+                "requires_datasets": [],
+                "resources": null
+              },
+              "citations": [],
+              "datasets": [],
+              "guide": null,
+              "limitations": [
+                "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+              ],
+              "ethics": null,
+              "license": null,
+              "version": "1.0.0",
+              "evidence_provenance": "submission",
+              "supersedes": null,
+              "usage_policy": null,
+              "created_at": "2026-11-17T00:00:00+08:00"
+            }
+          }
+        ],
+        "reviews": []
+      }
+    },
+    "followed": {
+      "schema": "aap-exchange-workflow/1",
+      "simulation": {
+        "identity": "self-declared; no real identity verification",
+        "human_actions": "explicit scripted inputs",
+        "recommendation": "explicit Query rules; no learned interests or continuous push"
+      },
+      "drafts": {
+        "0a6f129420f91ec37b49ae6c79ee6a14decadb990ae686b07e4be00f7357e64e": {
+          "draft_id": "0a6f129420f91ec37b49ae6c79ee6a14decadb990ae686b07e4be00f7357e64e",
+          "material": {
+            "provided_by": {
+              "name": "合成示例作者甲（脚本角色）",
+              "orcid": null
+            },
+            "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+            "fields": {
+              "slug": "synthetic-threshold-publication-v1",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+              "domain": "ml.classification",
+              "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+              "contributions": [
+                "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+              ],
+              "keywords": [
+                "synthetic",
+                "classifier"
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "unit": "fraction"
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ]
+                }
+              ],
+              "methods": [
+                {
+                  "id": "m1",
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+                }
+              ],
+              "assets": [
+                {
+                  "id": "a1",
+                  "type": "repro-script",
+                  "uri": "inline:repro.py",
+                  "license": "Apache-2.0",
+                  "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+                }
+              ],
+              "limitations": [
+                "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+              ],
+              "created_at": "2026-11-17T00:00:00+08:00"
+            },
+            "inline_contents": {
+              "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+            }
+          },
+          "gaps": [
+            {
+              "field": "authors",
+              "reason": "Field required"
+            },
+            {
+              "field": "claims.0.metrics.0.value",
+              "reason": "Field required"
+            }
+          ]
+        },
+        "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8": {
+          "draft_id": "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8",
+          "material": {
+            "provided_by": {
+              "name": "合成示例作者甲（脚本角色）",
+              "orcid": null
+            },
+            "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+            "fields": {
+              "slug": "synthetic-threshold-publication-v1",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+              "domain": "ml.classification",
+              "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+              "contributions": [
+                "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+              ],
+              "keywords": [
+                "synthetic",
+                "classifier"
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction"
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ]
+                }
+              ],
+              "methods": [
+                {
+                  "id": "m1",
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+                }
+              ],
+              "assets": [
+                {
+                  "id": "a1",
+                  "type": "repro-script",
+                  "uri": "inline:repro.py",
+                  "license": "Apache-2.0",
+                  "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+                }
+              ],
+              "limitations": [
+                "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+              ],
+              "created_at": "2026-11-17T00:00:00+08:00",
+              "authors": [
+                {
+                  "name": "合成示例作者甲（脚本角色）"
+                }
+              ],
+              "repro": {
+                "command": [
+                  "python",
+                  "repro.py"
+                ],
+                "entrypoint_asset": "a1",
+                "expect_metrics": [
+                  "synthetic-four/accuracy"
+                ],
+                "timeout_s": 10,
+                "tolerance": 0.01
+              }
+            },
+            "inline_contents": {
+              "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+            }
+          },
+          "gaps": []
+        }
+      },
+      "attention": [
+        {
+          "owner": {
+            "name": "合成示例研究者乙（脚本角色）",
+            "orcid": null
+          },
+          "artifact_aid": "aap:7a1328e7b28c566b",
+          "decision": "follow",
+          "discovery_step": 6,
+          "verification": "not-requested"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "at": "2026-11-16T17:02:50.156225+00:00",
+          "kind": "scenario-input",
+          "inputs": {
+            "material": {
+              "provided_by": {
+                "name": "合成示例作者甲（脚本角色）",
+                "orcid": null
+              },
+              "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+              "fields": {
+                "slug": "synthetic-threshold-publication-v1",
+                "title": "合成固定阈值分类器：作者报告示例",
+                "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+                "domain": "ml.classification",
+                "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+                "contributions": [
+                  "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+                ],
+                "keywords": [
+                  "synthetic",
+                  "classifier"
+                ],
+                "claims": [
+                  {
+                    "id": "c1",
+                    "type": "performance",
+                    "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                    "metrics": [
+                      {
+                        "benchmark": "synthetic-four",
+                        "metric": "accuracy",
+                        "unit": "fraction"
+                      }
+                    ],
+                    "evidence": [
+                      "a1"
+                    ]
+                  }
+                ],
+                "methods": [
+                  {
+                    "id": "m1",
+                    "name": "固定阈值分类",
+                    "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+                  }
+                ],
+                "assets": [
+                  {
+                    "id": "a1",
+                    "type": "repro-script",
+                    "uri": "inline:repro.py",
+                    "license": "Apache-2.0",
+                    "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+                  }
+                ],
+                "limitations": [
+                  "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                  "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+                ],
+                "created_at": "2026-11-17T00:00:00+08:00"
+              },
+              "inline_contents": {
+                "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+              }
+            },
+            "author_completion": {
+              "authors": [
+                {
+                  "name": "合成示例作者甲（脚本角色）"
+                }
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction"
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ]
+                }
+              ],
+              "repro": {
+                "command": [
+                  "python",
+                  "repro.py"
+                ],
+                "entrypoint_asset": "a1",
+                "expect_metrics": [
+                  "synthetic-four/accuracy"
+                ],
+                "timeout_s": 10,
+                "tolerance": 0.01
+              }
+            },
+            "inline_completion": {},
+            "confirmation": {
+              "by": {
+                "name": "合成示例作者甲（脚本角色）",
+                "orcid": null
+              },
+              "confirmed": true
+            },
+            "owner": {
+              "name": "合成示例研究者乙（脚本角色）",
+              "orcid": null
+            },
+            "interest": {
+              "text": null,
+              "domain": "ml",
+              "keywords": [
+                "synthetic"
+              ],
+              "metric_filters": [
+                {
+                  "benchmark": "synthetic-four",
+                  "metric": "accuracy",
+                  "op": "gte",
+                  "value": 0.7
+                }
+              ],
+              "requires_assets": [],
+              "verified_only": false,
+              "min_verification": 0,
+              "exclude_superseded": false,
+              "sort_by": "relevance",
+              "limit": 20
+            },
+            "decision": "follow"
+          }
+        },
+        {
+          "step": 2,
+          "at": "2026-11-16T17:02:50.156835+00:00",
+          "kind": "draft-prepared",
+          "draft_id": "0a6f129420f91ec37b49ae6c79ee6a14decadb990ae686b07e4be00f7357e64e",
+          "gaps": [
+            {
+              "field": "authors",
+              "reason": "Field required"
+            },
+            {
+              "field": "claims.0.metrics.0.value",
+              "reason": "Field required"
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "at": "2026-11-16T17:02:50.157461+00:00",
+          "kind": "discovery",
+          "owner": {
+            "name": "合成示例研究者乙（脚本角色）",
+            "orcid": null
+          },
+          "interest": {
+            "text": null,
+            "domain": "ml",
+            "keywords": [
+              "synthetic"
+            ],
+            "metric_filters": [
+              {
+                "benchmark": "synthetic-four",
+                "metric": "accuracy",
+                "op": "gte",
+                "value": 0.7
+              }
+            ],
+            "requires_assets": [],
+            "verified_only": false,
+            "min_verification": 0,
+            "exclude_superseded": false,
+            "sort_by": "relevance",
+            "limit": 20
+          },
+          "recommendations": []
+        },
+        {
+          "step": 4,
+          "at": "2026-11-16T17:02:50.158358+00:00",
+          "kind": "draft-prepared",
+          "draft_id": "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8",
+          "gaps": []
+        },
+        {
+          "step": 5,
+          "at": "2026-11-16T17:02:50.159548+00:00",
+          "kind": "author-confirmation",
+          "by": {
+            "name": "合成示例作者甲（脚本角色）",
+            "orcid": null
+          },
+          "confirmed": true,
+          "result": {
+            "status": "published",
+            "draft_id": "66ad3813f9f5a0b8d4443476cc4d68e1baf4f34cbf52a491b217164713c772b8",
+            "aid": "aap:7a1328e7b28c566b"
+          }
+        },
+        {
+          "step": 6,
+          "at": "2026-11-16T17:02:50.160672+00:00",
+          "kind": "discovery",
+          "owner": {
+            "name": "合成示例研究者乙（脚本角色）",
+            "orcid": null
+          },
+          "interest": {
+            "text": null,
+            "domain": "ml",
+            "keywords": [
+              "synthetic"
+            ],
+            "metric_filters": [
+              {
+                "benchmark": "synthetic-four",
+                "metric": "accuracy",
+                "op": "gte",
+                "value": 0.7
+              }
+            ],
+            "requires_assets": [],
+            "verified_only": false,
+            "min_verification": 0,
+            "exclude_superseded": false,
+            "sort_by": "relevance",
+            "limit": 20
+          },
+          "recommendations": [
+            {
+              "aid": "aap:7a1328e7b28c566b",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "problem": {
+                "text": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+                "source": {
+                  "artifact_aid": "aap:7a1328e7b28c566b",
+                  "field": "research_problem"
+                }
+              },
+              "methods": [
+                {
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。",
+                  "source": "aap:7a1328e7b28c566b#method=m1"
+                }
+              ],
+              "reported_effects": [
+                {
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction",
+                      "dataset_doi": null,
+                      "ci_low": null,
+                      "ci_high": null,
+                      "n_seeds": null,
+                      "higher_is_better": true,
+                      "environment": {}
+                    }
+                  ],
+                  "source": "aap:7a1328e7b28c566b#claim=c1",
+                  "status": "author-reported"
+                }
+              ],
+              "match": {
+                "query": {
+                  "text": null,
+                  "domain": "ml",
+                  "keywords": [
+                    "synthetic"
+                  ],
+                  "metric_filters": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "op": "gte",
+                      "value": 0.7
+                    }
+                  ],
+                  "requires_assets": [],
+                  "verified_only": false,
+                  "min_verification": 0,
+                  "exclude_superseded": false,
+                  "sort_by": "relevance",
+                  "limit": 20
+                },
+                "matched_metrics": {
+                  "synthetic-four/accuracy": 0.75
+                },
+                "why": [
+                  "keywords=['synthetic']",
+                  "metrics={'synthetic-four/accuracy': 0.75}",
+                  "domain='ml.classification' matches 'ml' (exact or prefix)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "at": "2026-11-16T17:02:50.161902+00:00",
+          "kind": "owner-choice",
+          "owner": {
+            "name": "合成示例研究者乙（脚本角色）",
+            "orcid": null
+          },
+          "artifact_aid": "aap:7a1328e7b28c566b",
+          "decision": "follow",
+          "discovery_step": 6,
+          "verification": "not-requested"
+        }
+      ],
+      "reputation_source": "empty scenario ledger",
+      "artifact_reputation": [
+        {
+          "artifact_aid": "aap:7a1328e7b28c566b",
+          "score": 0.5,
+          "n_principals": 0,
+          "confirmed": 0,
+          "contradicted": 0,
+          "follower_reputation": []
+        }
+      ],
+      "registry": {
+        "root": "/mnt/hdd/students/xzz/aap/scratch/ikvqwi-workflow/demo-v1/followed/registry",
+        "artifacts": [
+          {
+            "aid": "aap:7a1328e7b28c566b",
+            "artifact": {
+              "schema_id": "aap-artifact/1.0",
+              "slug": "synthetic-threshold-publication-v1",
+              "title": "合成固定阈值分类器：作者报告示例",
+              "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+              "domain": "ml.classification",
+              "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+              "contributions": [
+                "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+              ],
+              "authors": [
+                {
+                  "name": "合成示例作者甲（脚本角色）",
+                  "kind": "human",
+                  "orcid": null,
+                  "agent_id": null,
+                  "contribution": null,
+                  "principal": null,
+                  "generation": null
+                }
+              ],
+              "keywords": [
+                "synthetic",
+                "classifier"
+              ],
+              "claims": [
+                {
+                  "id": "c1",
+                  "type": "performance",
+                  "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+                  "metrics": [
+                    {
+                      "benchmark": "synthetic-four",
+                      "metric": "accuracy",
+                      "value": 0.75,
+                      "unit": "fraction",
+                      "dataset_doi": null,
+                      "ci_low": null,
+                      "ci_high": null,
+                      "n_seeds": null,
+                      "higher_is_better": true,
+                      "environment": {}
+                    }
+                  ],
+                  "evidence": [
+                    "a1"
+                  ],
+                  "sota": null,
+                  "sota_scope": {},
+                  "responsible": null
+                }
+              ],
+              "methods": [
+                {
+                  "id": "m1",
+                  "name": "固定阈值分类",
+                  "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。",
+                  "interface": null,
+                  "entrypoint": null,
+                  "hyperparams": {}
+                }
+              ],
+              "assets": [
+                {
+                  "id": "a1",
+                  "type": "repro-script",
+                  "uri": "inline:repro.py",
+                  "license": "Apache-2.0",
+                  "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb",
+                  "version": null,
+                  "run_record": null
+                }
+              ],
+              "repro": {
+                "command": [
+                  "python",
+                  "repro.py"
+                ],
+                "entrypoint_asset": "a1",
+                "timeout_s": 10,
+                "expect_metrics": [
+                  "synthetic-four/accuracy"
+                ],
+                "tolerance": 0.01,
+                "venue": "local-sandbox",
+                "requires_datasets": [],
+                "resources": null
+              },
+              "citations": [],
+              "datasets": [],
+              "guide": null,
+              "limitations": [
+                "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+                "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+              ],
+              "ethics": null,
+              "license": null,
+              "version": "1.0.0",
+              "evidence_provenance": "submission",
+              "supersedes": null,
+              "usage_policy": null,
+              "created_at": "2026-11-17T00:00:00+08:00"
+            }
+          }
+        ],
+        "reviews": []
+      }
+    }
+  }
+}

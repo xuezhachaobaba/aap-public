@@ -1,0 +1,554 @@
+{
+ "_meta": {
+  "source": "pwc-archive/evaluation-tables via hf-mirror, 4 shards",
+  "snapshot": "2025-09-24",
+  "corpus_envelopes": 2000,
+  "note": "temporal analysis uses archived paper dates; coverage is PwC-indexed publications only, not the full literature"
+ },
+ "s1_sota_temporal": {
+  "keys_analysed": 1889,
+  "record_setters_total": 8071,
+  "records_beaten": 6182,
+  "records_still_reigning": 1889,
+  "share_beaten": 0.766,
+  "reign_months_median_all": 10.2,
+  "reign_months_median_beaten": 7.0,
+  "reign_months_p90_beaten": 25.6,
+  "time_walk_vs_index_disagreements": 5,
+  "reign_histogram_beaten": {
+   "0-3": 1836,
+   "3-6": 897,
+   "6-12": 1421,
+   "12-24": 1323,
+   "24-48": 569,
+   "48+": 136
+  },
+  "disagreements_explained_by_undated_peers": 4,
+  "disagreement_details": [
+   {
+    "key": "pwc.image-manipulation-localization.casia-v1/average-pixel-f1-fixed-threshold",
+    "setter": "mantranet",
+    "record_date": "2019-06-01",
+    "reigning": true,
+    "strictly_better_peers": [
+     [
+      "undated",
+      0.112
+     ]
+    ]
+   },
+   {
+    "key": "pwc.image-manipulation-localization.cocoglide/average-pixel-f1-fixed-threshold",
+    "setter": "cat-net-v2",
+    "record_date": "2021-08-30",
+    "reigning": true,
+    "strictly_better_peers": [
+     [
+      "undated",
+      0.298
+     ]
+    ]
+   },
+   {
+    "key": "pwc.image-manipulation-localization.coverage/average-pixel-f1-fixed-threshold",
+    "setter": "mantranet",
+    "record_date": "2019-06-01",
+    "reigning": true,
+    "strictly_better_peers": [
+     [
+      "undated",
+      0.235
+     ]
+    ]
+   },
+   {
+    "key": "pwc.image-manipulation-localization.dso-1/average-pixel-f1-fixed-threshold",
+    "setter": "cr-cnn",
+    "record_date": "2019-11-19",
+    "reigning": true,
+    "strictly_better_peers": [
+     [
+      "undated",
+      0.233
+     ]
+    ]
+   },
+   {
+    "key": "pwc.referring-expression-segmentation.refcoco-val/mean-iou",
+    "setter": "deris-l",
+    "record_date": "2025-07-02",
+    "reigning": false,
+    "strictly_better_peers": [
+     [
+      "2025-07-02",
+      85.72
+     ]
+    ]
+   }
+  ],
+  "records_per_year": {
+   "2004": 17,
+   "2008": 24,
+   "2012": 68,
+   "2013": 31,
+   "2014": 35,
+   "2015": 196,
+   "2016": 216,
+   "2017": 307,
+   "2018": 397,
+   "2019": 926,
+   "2020": 865,
+   "2021": 1391,
+   "2022": 1448,
+   "2023": 1139,
+   "2024": 800,
+   "2025": 211
+  },
+  "longest_reigns": [
+   {
+    "key": "pwc.video-quality-assessment.msu-fr-vqa-database/klcc",
+    "setter": "ms-ssim",
+    "date": "2004-05-04",
+    "value": 0.7625,
+    "reign_months": 256.7,
+    "reigning": true,
+    "l3_today": "pass"
+   },
+   {
+    "key": "pwc.unsupervised-anomaly-detection-with-specified-settings-0-1-a.fashion-mnist/auc-roc",
+    "setter": "isolation-forest",
+    "date": "2008-12-15",
+    "value": 0.908,
+    "reign_months": 201.3,
+    "reigning": true,
+    "l3_today": "pass"
+   },
+   {
+    "key": "pwc.unsupervised-anomaly-detection-with-specified-settings-1-ano.fashion-mnist/auc-roc",
+    "setter": "isolation-forest",
+    "date": "2008-12-15",
+    "value": 0.917,
+    "reign_months": 201.3,
+    "reigning": true,
+    "l3_today": "pass"
+   },
+   {
+    "key": "pwc.unsupervised-anomaly-detection-with-specified-settings-10-an.fashion-mnist/auc-roc",
+    "setter": "if",
+    "date": "2008-12-15",
+    "value": 0.915,
+    "reign_months": 201.3,
+    "reigning": true,
+    "l3_today": "pass"
+   },
+   {
+    "key": "pwc.unsupervised-anomaly-detection-with-specified-settings-20-an.fashion-mnist/auc-roc",
+    "setter": "if",
+    "date": "2008-12-15",
+    "value": 0.889,
+    "reign_months": 201.3,
+    "reigning": true,
+    "l3_today": "pass"
+   }
+  ],
+  "shortest_reigns": [
+   {
+    "key": "pwc.3d-hand-pose-estimation.hint-hand-interactions-in-the-wild/pck-0-05-ego4d-all",
+    "setter": "hamer",
+    "date": "2023-12-08",
+    "value": 38.9,
+    "reign_months": 0.0,
+    "reigning": false,
+    "l3_today": "falsified"
+   },
+   {
+    "key": "pwc.3d-hand-pose-estimation.hint-hand-interactions-in-the-wild/pck-0-05-ego4d-occ",
+    "setter": "hamer",
+    "date": "2023-12-08",
+    "value": 23.0,
+    "reign_months": 0.0,
+    "reigning": false,
+    "l3_today": "falsified"
+   },
+   {
+    "key": "pwc.3d-hand-pose-estimation.hint-hand-interactions-in-the-wild/pck-0-05-ego4d-visible",
+    "setter": "hamer",
+    "date": "2023-12-08",
+    "value": 52.0,
+    "reign_months": 0.0,
+    "reigning": false,
+    "l3_today": "falsified"
+   },
+   {
+    "key": "pwc.3d-hand-pose-estimation.hint-hand-interactions-in-the-wild/pck-0-05-new-days-all",
+    "setter": "hamer",
+    "date": "2023-12-08",
+    "value": 48.0,
+    "reign_months": 0.0,
+    "reigning": false,
+    "l3_today": "falsified"
+   },
+   {
+    "key": "pwc.3d-hand-pose-estimation.hint-hand-interactions-in-the-wild/pck-0-05-newdays-occ",
+    "setter": "hamer",
+    "date": "2023-12-08",
+    "value": 27.2,
+    "reign_months": 0.0,
+    "reigning": false,
+    "l3_today": "falsified"
+   }
+  ],
+  "example_progressions": [
+   {
+    "key": "pwc.video-retrieval.msr-vtt/text-to-video-r-1",
+    "chain": [
+     {
+      "setter": "jemc",
+      "date": "2018-06-11",
+      "value": 7.0,
+      "reign_months": 1.9
+     },
+     {
+      "setter": "jsfusion",
+      "date": "2018-08-07",
+      "value": 10.2,
+      "reign_months": 10.0
+     },
+     {
+      "setter": "text-video-embedding",
+      "date": "2019-06-07",
+      "value": 14.9,
+      "reign_months": 8.3
+     },
+     {
+      "setter": "univl",
+      "date": "2020-02-15",
+      "value": 21.2,
+      "reign_months": 12.3
+     },
+     {
+      "setter": "clip",
+      "date": "2021-02-24",
+      "value": 21.4,
+      "reign_months": 0.8
+     },
+     {
+      "setter": "mdmmt",
+      "date": "2021-03-19",
+      "value": 23.1,
+      "reign_months": 0.4
+     },
+     {
+      "setter": "frozen",
+      "date": "2021-04-01",
+      "value": 32.5,
+      "reign_months": 5.3
+     },
+     {
+      "setter": "camoe",
+      "date": "2021-09-09",
+      "value": 32.9,
+      "reign_months": 2.0
+     }
+    ]
+   },
+   {
+    "key": "pwc.semi-supervised-video-object-segmentation.davis-2017-val/f-measure-mean",
+    "chain": [
+     {
+      "setter": "osvos",
+      "date": "2016-11-16",
+      "value": 63.9,
+      "reign_months": 7.4
+     },
+     {
+      "setter": "onavos",
+      "date": "2017-06-28",
+      "value": 69.1,
+      "reign_months": 2.7
+     },
+     {
+      "setter": "osvos-s",
+      "date": "2017-09-18",
+      "value": 71.3,
+      "reign_months": 6.2
+     },
+     {
+      "setter": "cinm",
+      "date": "2018-03-26",
+      "value": 74.0,
+      "reign_months": 3.9
+     },
+     {
+      "setter": "premvos",
+      "date": "2018-07-24",
+      "value": 81.8,
+      "reign_months": 8.2
+     },
+     {
+      "setter": "stm",
+      "date": "2019-04-01",
+      "value": 84.3,
+      "reign_months": 11.6
+     },
+     {
+      "setter": "cfbi",
+      "date": "2020-03-18",
+      "value": 84.6,
+      "reign_months": 3.9
+     },
+     {
+      "setter": "kmn",
+      "date": "2020-07-16",
+      "value": 85.6,
+      "reign_months": 2.9
+     }
+    ]
+   },
+   {
+    "key": "pwc.semi-supervised-video-object-segmentation.davis-2017-val/j-f",
+    "chain": [
+     {
+      "setter": "osvos",
+      "date": "2016-11-16",
+      "value": 60.25,
+      "reign_months": 7.4
+     },
+     {
+      "setter": "onavos",
+      "date": "2017-06-28",
+      "value": 65.35,
+      "reign_months": 2.7
+     },
+     {
+      "setter": "osvos-s",
+      "date": "2017-09-18",
+      "value": 68.0,
+      "reign_months": 6.2
+     },
+     {
+      "setter": "cinm",
+      "date": "2018-03-26",
+      "value": 70.6,
+      "reign_months": 3.9
+     },
+     {
+      "setter": "premvos",
+      "date": "2018-07-24",
+      "value": 77.85,
+      "reign_months": 8.2
+     },
+     {
+      "setter": "stm",
+      "date": "2019-04-01",
+      "value": 81.75,
+      "reign_months": 11.6
+     },
+     {
+      "setter": "cfbi",
+      "date": "2020-03-18",
+      "value": 81.9,
+      "reign_months": 3.9
+     },
+     {
+      "setter": "kmn",
+      "date": "2020-07-16",
+      "value": 82.8,
+      "reign_months": 2.9
+     }
+    ]
+   }
+  ]
+ },
+ "s2_gap_swarm": {
+  "domain_envelope_counts": {
+   "pwc.misc": 270,
+   "pwc.computer-vision": 1309,
+   "pwc.natural-language-processing": 336,
+   "pwc.graph": 68,
+   "pwc.speech": 17
+  },
+  "swarm_domain": "pwc.computer-vision",
+  "gaps_per_domain": {
+   "pwc.computer-vision": 1309,
+   "pwc.graph": 68,
+   "pwc.misc": 270,
+   "pwc.natural-language-processing": 336,
+   "pwc.speech": 0
+  },
+  "gap_sensitivity_min_shared": {
+   "5": 1309,
+   "10": 1309,
+   "25": 1309,
+   "50": 1264
+  },
+  "gap_scan_seconds": 0.13,
+  "top_gaps": [
+   {
+    "method": "3d-llm",
+    "n_missing": 1235,
+    "missing": [
+     "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+     "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+    ]
+   },
+   {
+    "method": "a-y",
+    "n_missing": 1235,
+    "missing": [
+     "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+     "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+    ]
+   },
+   {
+    "method": "a2j",
+    "n_missing": 1235,
+    "missing": [
+     "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+     "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+    ]
+   },
+   {
+    "method": "abcnet-v2",
+    "n_missing": 1235,
+    "missing": [
+     "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+     "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+    ]
+   },
+   {
+    "method": "aclnet",
+    "n_missing": 1235,
+    "missing": [
+     "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+     "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+     "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+    ]
+   }
+  ],
+  "swarm_trace": [
+   "t1 → Scout (literature-survey)",
+   "  surveyed 100 artifact(s), 1103 metric column(s)",
+   "t1 DONE",
+   "t2 → Prover (verification)",
+   "  L2 verified 0/100 artifact(s)",
+   "t2 DONE",
+   "t3 → Sage (analysis)",
+   "  detected 1309 research gap(s)",
+   "t3 DONE",
+   "t4 → Maker (composition)",
+   "  proposal: evaluate a2j on ['pwc.2d-human-pose-estimation.ochuman/test-ap', 'pwc.2d-human-pose-estimation.ochuman/validation-ap', 'pwc.2d-object-detection.sardet-100k/box-map']",
+   "t4 DONE",
+   "t5 → Prof-X (human-review)",
+   "  human triage: approve — a2j lacks evaluations on pwc.2d-human-pose-estimation.ochuman/test-ap, pwc.2d-human-pose-estimation.ochuman/validation-ap, pwc.2d-object-detection.sardet-100k/box-map",
+   "t5 DONE"
+  ],
+  "swarm_seconds": 10.13,
+  "proposal": {
+   "kind": "gap-filling-evaluation",
+   "method": "a2j",
+   "missing": [
+    "pwc.2d-human-pose-estimation.ochuman/test-ap",
+    "pwc.2d-human-pose-estimation.ochuman/validation-ap",
+    "pwc.2d-object-detection.sardet-100k/box-map"
+   ],
+   "rationale": "a2j lacks evaluations on pwc.2d-human-pose-estimation.ochuman/test-ap, pwc.2d-human-pose-estimation.ochuman/validation-ap, pwc.2d-object-detection.sardet-100k/box-map"
+  },
+  "human_decision": "approve",
+  "edges_in_graph": 0
+ },
+ "s3_typed_retrieval": {
+  "queries": [
+   {
+    "name": "accuracy gte median then sort desc (pwc.natural-language-inference.rte/accuracy)",
+    "hits": 10,
+    "ms": 2.66,
+    "top3": [
+     {
+      "slug": "turing-nlr-v5-xxl-5-4b-fine-tuned",
+      "matched": {
+       "pwc.natural-language-inference.rte/accuracy": 94.1
+      }
+     },
+     {
+      "slug": "st-moe-32b-269b-fine-tuned",
+      "matched": {
+       "pwc.natural-language-inference.rte/accuracy": 93.5
+      }
+     },
+     {
+      "slug": "deberta-1-5b",
+      "matched": {
+       "pwc.natural-language-inference.rte/accuracy": 93.2
+      }
+     }
+    ]
+   },
+   {
+    "name": "error lte median, direction-aware asc (pwc.neural-architecture-search.cifar-10/top-1-error-rate)",
+    "hits": 5,
+    "ms": 2.07,
+    "top3": [
+     {
+      "slug": "nat-m4",
+      "matched": {
+       "pwc.neural-architecture-search.cifar-10/top-1-error-rate": 1.6
+      }
+     },
+     {
+      "slug": "nat-m3",
+      "matched": {
+       "pwc.neural-architecture-search.cifar-10/top-1-error-rate": 1.8
+      }
+     },
+     {
+      "slug": "muxnet-m",
+      "matched": {
+       "pwc.neural-architecture-search.cifar-10/top-1-error-rate": 2.0
+      }
+     }
+    ]
+   },
+   {
+    "name": "requires code asset",
+    "hits": 10,
+    "ms": 1.92,
+    "top3": [
+     {
+      "slug": "ernie",
+      "matched": {
+       "pwc.natural-language-inference.rte/accuracy": 68.8
+      }
+     },
+     {
+      "slug": "spanbert",
+      "matched": {
+       "pwc.natural-language-inference.rte/accuracy": 79.0
+      }
+     },
+     {
+      "slug": "xlnet-single-model",
+      "matched": {
+       "pwc.natural-language-inference.rte/accuracy": 85.9
+      }
+     }
+    ]
+   },
+   {
+    "name": "verified_only over external corpus (expected 0)",
+    "hits": 0,
+    "ms": 97.04,
+    "top3": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,145 @@
+{
+  "experiment": "attestation-sim-v1",
+  "prototype_version": "0.6.0",
+  "deterministic": true,
+  "design": "四个臂各测一条 §6.8 防刷规则：principal 去重 / 环形互刷与可见性查询 / follower 信誉加权与养殖成本 / 负事件对称性。无随机性，可用脚本逐位复现。",
+  "arms": {
+    "sybil_farm": {
+      "question": "一个 principal 的 agent 农场能把成果信誉刷多高？",
+      "finding": "principal 去重后无论部署 2/10/50 个 agent，单 principal 对单成果恒只贡献一次签认（分值恒 0.5556），而朴素按 agent 计数在 k=50 时给 0.9310；刷分必须伪造不同的人类身份",
+      "rows": [
+        {
+          "agents_deployed": 2,
+          "n_principals": 1,
+          "score_dedup_ledger": 0.5556,
+          "score_naive_per_agent_counting": 0.6
+        },
+        {
+          "agents_deployed": 10,
+          "n_principals": 1,
+          "score_dedup_ledger": 0.5556,
+          "score_naive_per_agent_counting": 0.7778
+        },
+        {
+          "agents_deployed": 50,
+          "n_principals": 1,
+          "score_dedup_ledger": 0.5556,
+          "score_naive_per_agent_counting": 0.931
+        }
+      ]
+    },
+    "ring": {
+      "question": "环形互刷能刷到多高？查询能否把它与诚实星型区分开？",
+      "finding": "k=10 的环能把成员成果均分推到 0.8071（k=2 仅 0.5556；环内签认回写使分数随环增长复合上升）——合谋防不住，这是君子协议边界；但可见性查询在每个环规模下都恰好检出 1 个 k 人簇、诚实星型 0 误报：互刷必留案底",
+      "rows": [
+        {
+          "ring_size": 2,
+          "artifact_scores": [
+            0.5556,
+            0.5556
+          ],
+          "mean_artifact_score": 0.5556,
+          "clusters_detected": 1,
+          "largest_cluster_size": 2
+        },
+        {
+          "ring_size": 3,
+          "artifact_scores": [
+            0.6,
+            0.6078,
+            0.6154
+          ],
+          "mean_artifact_score": 0.6077,
+          "clusters_detected": 1,
+          "largest_cluster_size": 3
+        },
+        {
+          "ring_size": 5,
+          "artifact_scores": [
+            0.6667,
+            0.6825,
+            0.6939,
+            0.7021,
+            0.7083
+          ],
+          "mean_artifact_score": 0.6907,
+          "clusters_detected": 1,
+          "largest_cluster_size": 5
+        },
+        {
+          "ring_size": 10,
+          "artifact_scores": [
+            0.7647,
+            0.7849,
+            0.7973,
+            0.8056,
+            0.8114,
+            0.8159,
+            0.8193,
+            0.822,
+            0.8242,
+            0.8261
+          ],
+          "mean_artifact_score": 0.8071,
+          "clusters_detected": 1,
+          "largest_cluster_size": 10
+        }
+      ],
+      "honest_control": {
+        "clusters_detected": 0
+      }
+    },
+    "weighting": {
+      "question": "高信誉 follower 的确认是否更值钱？信誉要多久才能刷出来？",
+      "finding": "签认时加权单调放大资深者的贡献：单次确认把成果从先验推到 0.5556（新 follower）至 0.5985（100 次正历史的 follower）；follower 权重要到 0.9 需 34 次连续正事件——信誉只能慢慢挣",
+      "rows": [
+        {
+          "prior_successes": 0,
+          "follower_reputation_at_signing": 0.5,
+          "artifact_score_after_one_confirmation": 0.5556
+        },
+        {
+          "prior_successes": 10,
+          "follower_reputation_at_signing": 0.8571,
+          "artifact_score_after_one_confirmation": 0.5882
+        },
+        {
+          "prior_successes": 30,
+          "follower_reputation_at_signing": 0.9412,
+          "artifact_score_after_one_confirmation": 0.5952
+        },
+        {
+          "prior_successes": 100,
+          "follower_reputation_at_signing": 0.9808,
+          "artifact_score_after_one_confirmation": 0.5985
+        }
+      ],
+      "farming_cost": [
+        {
+          "weight_threshold": 0.6,
+          "successes_needed": 1
+        },
+        {
+          "weight_threshold": 0.7,
+          "successes_needed": 3
+        },
+        {
+          "weight_threshold": 0.9,
+          "successes_needed": 16
+        }
+      ]
+    },
+    "negative_events": {
+      "question": "负事件是否对称入账（contradicted 会让分数下降）？",
+      "finding": "3 次 confirmed 后 1 次 contradicted 使 0.6364 → 0.5833；只有正事件的账本必然通胀",
+      "rows": [
+        {
+          "confirmed": 3,
+          "contradicted": 1,
+          "score_before": 0.6364,
+          "score_after": 0.5833
+        }
+      ]
+    }
+  }
+}

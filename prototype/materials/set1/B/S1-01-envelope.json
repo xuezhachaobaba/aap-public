@@ -1,0 +1,88 @@
+{
+ "schema_id": "aap-artifact/1.0",
+ "slug": "resnet-mini-2026",
+ "title": "ResNet-Mini: A Compact Baseline for ToyImgNet",
+ "abstract_human": "We train a compact residual baseline on ToyImgNet and report 84.0% top-1.",
+ "domain": "cv.image-classification",
+ "research_problem": "compact image classification baselines",
+ "contributions": [
+  "a compact honest baseline"
+ ],
+ "authors": [
+  {
+   "name": "study author",
+   "kind": "human",
+   "orcid": null,
+   "agent_id": null,
+   "contribution": null,
+   "principal": null,
+   "generation": null
+  }
+ ],
+ "keywords": [],
+ "claims": [
+  {
+   "id": "c1",
+   "type": "performance",
+   "statement": "top-1 accuracy on ToyImgNet",
+   "metrics": [
+    {
+     "benchmark": "toyimgnet",
+     "metric": "top1_acc",
+     "value": 84.0,
+     "unit": null,
+     "dataset_doi": null,
+     "ci_low": 83.6,
+     "ci_high": 84.4,
+     "n_seeds": 5,
+     "higher_is_better": true,
+     "environment": {}
+    }
+   ],
+   "evidence": [],
+   "sota": null,
+   "sota_scope": {},
+   "responsible": null
+  }
+ ],
+ "methods": [],
+ "assets": [
+  {
+   "id": "a1",
+   "type": "repro-script",
+   "uri": "inline:repro.py",
+   "license": null,
+   "sha256": "68b3a6047935f4332fa34a39bf44fa00b8c78db3257acd3c6424649b1d0840de",
+   "version": null,
+   "run_record": null
+  }
+ ],
+ "repro": {
+  "command": [
+   "python",
+   "repro.py"
+  ],
+  "entrypoint_asset": "a1",
+  "timeout_s": 30,
+  "expect_metrics": [
+   "toyimgnet/top1_acc"
+  ],
+  "tolerance": 0.01,
+  "venue": "local-sandbox",
+  "requires_datasets": [],
+  "resources": null
+ },
+ "citations": [],
+ "datasets": [],
+ "guide": null,
+ "limitations": [
+  "single benchmark"
+ ],
+ "ethics": null,
+ "license": null,
+ "version": "1.0.0",
+ "evidence_provenance": "submission",
+ "supersedes": null,
+ "usage_policy": null,
+ "created_at": "2026-10-26T18:08:08.541990Z"
+}

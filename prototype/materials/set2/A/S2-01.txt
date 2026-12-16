@@ -1,0 +1,16 @@
+LSTM-S: A Strong Shallow Baseline for SST-2
+
+摘要 / Abstract
+  A shallow biLSTM with attention reaches 90.1% accuracy on SST-2.
+
+方法 / Method
+  Single-layer biLSTM with additive attention; 5 seeds with CI.
+
+结果 / Results
+  sst2/acc: 90.1  (± CI [89.8, 90.4], n_seeds=5)
+
+复现 / Reproducibility
+  A reproduction script accompanies the submission (timeout 30s, tolerance 0.01).
+
+相关工作 / Related work
+  Prior baselines reach up to 90.3 on SST-2.

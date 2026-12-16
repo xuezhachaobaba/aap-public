@@ -1,0 +1,32 @@
+{
+ "_meta": {
+  "model": "GLM-5.3 (agent harness, manual mode)",
+  "protocol": "30 blinded numeric disputes; run2 uses permuted order and unsorted peer lists",
+  "caveat": "n=1 model, 30 cases, arithmetic-only; consistency is expected to be high because rule application is deterministic"
+ },
+ "run1": {
+  "cases": 30,
+  "answered": 30,
+  "invalid_or_missing": 0,
+  "agreement": 1.0,
+  "per_family": {
+   "missing-evidence": 1.0,
+   "l3-sota": 1.0,
+   "l2-mismatch": 1.0
+  },
+  "edge_agreement": 1.0
+ },
+ "run2": {
+  "cases": 30,
+  "answered": 30,
+  "invalid_or_missing": 0,
+  "agreement": 1.0,
+  "per_family": {
+   "l2-mismatch": 1.0,
+   "l3-sota": 1.0,
+   "missing-evidence": 1.0
+  },
+  "edge_agreement": 1.0
+ },
+ "run_consistency": 1.0
+}

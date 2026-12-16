@@ -1,0 +1,13 @@
+ViT-Mini: Tiny Transformers, Big Crops
+
+摘要 / Abstract
+  A tiny vision transformer reaches 86.2% top-1 on ToyImgNet.
+
+方法 / Method
+  Patch-16 tiny transformer; we compare against ResNet-Mini trained WITHOUT augmentation while we use heavy augmentation.
+
+结果 / Results
+  toyimgnet/top1_acc: 86.2
+
+复现 / Reproducibility
+  A reproduction script accompanies the submission (timeout 30s, tolerance 0.01).

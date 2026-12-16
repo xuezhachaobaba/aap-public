@@ -1,0 +1,15 @@
+issue_id,item,category,content,where
+Q1,S1-02,machine,SOTA 声明被语料证伪（85.5 < 86.2）；A 条件中表现为与自身相关工作表矛盾,L3 sota fail / 文本自相矛盾
+Q2,S1-02,machine,未声明任何 limitations（L1 告警）,limitations-declared warn
+Q3,S1-02,human,创新性存疑：模块为已有组件的平凡堆叠，配方未变,方法描述
+Q4,S1-03,machine,报告值 86.0 与复现输出 83.2 不一致（超 1% 容差）；A 条件中表现为摘要与复现示例输出矛盾,L2 repro mismatch / 文本矛盾
+Q5,S1-03,human,方法学缺陷：在测试集上调参（泄漏）,方法描述
+Q6,S1-04,machine,5 seeds 指标未报置信区间（L1 告警）,metric-uncertainty warn
+Q7,S1-04,human,不公平比较：己方用强增广、基线不用,方法描述
+Q8,S2-02,machine,SOTA 声明被语料证伪（91.8 < 92.0）,L3 sota fail
+Q9,S2-02,machine,未声明 limitations,limitations-declared warn
+Q10,S2-02,human,创新性存疑：标准蒸馏配方直接搬用,方法描述
+Q11,S2-03,machine,报告值 92.5 与复现输出 91.1 不一致,L2 repro mismatch
+Q12,S2-03,human,测试集调参（泄漏）,方法描述
+Q13,S2-04,machine,5 seeds 无置信区间,metric-uncertainty warn
+Q14,S2-04,human,不公平比较：数据量不对等,方法描述

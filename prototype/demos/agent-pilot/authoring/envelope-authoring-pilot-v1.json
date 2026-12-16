@@ -1,0 +1,355 @@
+{
+ "_meta": {
+  "agent": "GLM-5.3, abstracts only, single batch (≈10–15 min for 10 papers)"
+ },
+ "head_finding": "0/10 abstracts contain an authorable (benchmark, metric, value) performance triple; 2/10 yield descriptive counts as non-performance metrics; 10/10 yield capability/theoretical claims + metadata. The expensive part of envelope authoring (empirical claim extraction) lives in paper tables, not abstracts.",
+ "per_paper": [
+  {
+   "paper": 1,
+   "title": "RAPID: Robot Agentic Programming from Demonstrations",
+   "envelope_valid": true,
+   "aid": "aap:93571f46f6409dc5",
+   "extracted_numbers": [],
+   "blocked": [
+    "无基准/指标/数值三元组（摘要级）"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "paper": 2,
+   "title": "Rolling-WAM: World Action Models with Rolling Imagination",
+   "envelope_valid": true,
+   "aid": "aap:d0db4119bce0dfe9",
+   "extracted_numbers": [],
+   "blocked": [
+    "延迟仅有定性描述"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "paper": 3,
+   "title": "Towards Practical Compression of 3D Gaussian Splatting",
+   "envelope_valid": true,
+   "aid": "aap:af9b5527d50b3eab",
+   "extracted_numbers": [],
+   "blocked": [
+    "压缩率/PSNR 未在摘要"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "paper": 4,
+   "title": "SemMSA: Latent Semantic-Aided Robust Multimodal Sentiment Analysis wit",
+   "envelope_valid": true,
+   "aid": "aap:40fb086533191227",
+   "extracted_numbers": [],
+   "blocked": [
+    "无数据集/指标数值"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "paper": 5,
+   "title": "OmniFabric: Coherent UV Space Texture Synthesis for 3D Garment Reconst",
+   "envelope_valid": true,
+   "aid": "aap:8ba39a29abf367a9",
+   "extracted_numbers": [],
+   "blocked": [
+    "无指标数值"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "paper": 6,
+   "title": "PoEM: Predicting RL Outcomes from Existing Policies",
+   "envelope_valid": true,
+   "aid": "aap:522a14fd518296d2",
+   "extracted_numbers": [],
+   "blocked": [
+    "预测精度数值未给出"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "paper": 7,
+   "title": "BiCC: Bidirectional Connected-Component Loss for Instance-Aware Segmen",
+   "envelope_valid": true,
+   "aid": "aap:1f912332f692d256",
+   "extracted_numbers": [],
+   "blocked": [
+    "Dice/精度数值未给出"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "paper": 8,
+   "title": "TrackEverything: Long Horizon Dense Tracking via De-Duplicating 3D Sce",
+   "envelope_valid": true,
+   "aid": "aap:a5e53220fcc547d4",
+   "extracted_numbers": [],
+   "blocked": [
+    "跟踪指标数值未给出"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "paper": 9,
+   "title": "WanPE: Towards Cinematic Prompt Enhancement for Modern Text-to-Video G",
+   "envelope_valid": true,
+   "aid": "aap:68cefbb948225a5f",
+   "extracted_numbers": [
+    [
+     "model",
+     "params-b",
+     397.0
+    ],
+    [
+     "training",
+     "videos-m",
+     1.05
+    ]
+   ],
+   "blocked": [
+    "参数/训练规模可提取但非性能声明"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  },
+  {
+   "paper": 10,
+   "title": "The Alignment Illusion in Multimodal Large Language Models",
+   "envelope_valid": true,
+   "aid": "aap:e75c175ad71e446c",
+   "extracted_numbers": [
+    [
+     "scope",
+     "models-n",
+     13.0
+    ],
+    [
+     "scope",
+     "params-min-b",
+     0.5
+    ],
+    [
+     "scope",
+     "params-max-b",
+     72.0
+    ]
+   ],
+   "blocked": [
+    "干预效应量未在摘要给出"
+   ],
+   "l1": [
+    [
+     "metric-uncertainty",
+     "pass"
+    ],
+    [
+     "reproducibility-readiness",
+     "skipped"
+    ],
+    [
+     "asset-resolution",
+     "pass"
+    ],
+    [
+     "citation-resolution",
+     "pass"
+    ],
+    [
+     "metric-key-uniqueness",
+     "pass"
+    ]
+   ]
+  }
+ ]
+}

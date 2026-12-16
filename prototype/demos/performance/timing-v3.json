@@ -1,0 +1,37 @@
+{
+ "_meta": {
+  "reps": 30,
+  "python": "3.12.12",
+  "note": "median over reps on the six synthetic seed artifacts; L2 cost is subprocess overhead of preset-JSON scripts, not training"
+ },
+ "resnet-lite-v1": {
+  "L1_ms": 0.36,
+  "L2_ms": 12.94,
+  "L3_ms": 0.01
+ },
+ "effnet-lite-v2": {
+  "L1_ms": 0.25,
+  "L2_ms": 12.62,
+  "L3_ms": 0.34
+ },
+ "vit-tiny-distill": {
+  "L1_ms": 0.34,
+  "L2_ms": 12.34,
+  "L3_ms": 0.02
+ },
+ "ghostnet-x": {
+  "L1_ms": 0.24,
+  "L2_ms": 12.5,
+  "L3_ms": 0.53
+ },
+ "mobilenet-eco": {
+  "L1_ms": 0.25,
+  "L2_ms": 12.6,
+  "L3_ms": 0.33
+ },
+ "repro-study-2026": {
+  "L1_ms": 0.34,
+  "L2_ms": 12.4,
+  "L3_ms": 0.02
+ }
+}

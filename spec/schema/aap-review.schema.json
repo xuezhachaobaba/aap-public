@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "CheckResult": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CheckStatus"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "CheckResult",
+      "type": "object"
+    },
+    "CheckStatus": {
+      "enum": [
+        "pass",
+        "warn",
+        "fail",
+        "skipped",
+        "unsupported"
+      ],
+      "title": "CheckStatus",
+      "type": "string"
+    },
+    "ReviewLevel": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "title": "ReviewLevel",
+      "type": "integer"
+    },
+    "Verdict": {
+      "enum": [
+        "accept",
+        "minor-revision",
+        "reject",
+        "needs-human"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One reviewer's report on one artifact at one level.",
+  "properties": {
+    "artifact_aid": {
+      "title": "Artifact Aid",
+      "type": "string"
+    },
+    "level": {
+      "$ref": "#/$defs/ReviewLevel"
+    },
+    "reviewer_id": {
+      "title": "Reviewer Id",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/Verdict"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/CheckResult"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Score"
+    },
+    "confidence": {
+      "default": 0.8,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "statement": {
+      "default": "",
+      "title": "Statement",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artifact_aid",
+    "level",
+    "reviewer_id",
+    "verdict"
+  ],
+  "title": "AAP Review Report (Layer 3)",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aap.dev/schemas/v1/aap-review.schema.json"
+}

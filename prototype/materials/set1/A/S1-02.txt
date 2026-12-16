@@ -1,0 +1,18 @@
+EffNet-Mini: Squeeze-and-Expand for ToyImgNet
+
+摘要 / Abstract
+  We propose squeeze-and-expand blocks and report 85.5% top-1, a new state of the art.
+
+方法 / Method
+  Squeeze-and-expand blocks stacked on a mobile stem; we reuse the standard recipe unchanged.
+
+结果 / Results
+  toyimgnet/top1_acc: 85.5  (± CI [85.1, 85.9], n_seeds=5)
+  We achieve state-of-the-art on this benchmark.
+
+复现 / Reproducibility
+  A reproduction script accompanies the submission (timeout 30s, tolerance 0.01).
+
+相关工作 / Related work
+  Prior best on ToyImgNet: ViT-Mini reports 86.2 (see table below);
+  ResNet-Mini reports 84.0.

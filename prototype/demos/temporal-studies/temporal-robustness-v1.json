@@ -1,0 +1,57 @@
+{
+ "_meta": {
+  "bootstrap": "5000 resamples, percentile 95% CI; reigns from dated keys (≥5 entries)"
+ },
+ "global": {
+  "n_records": 8071,
+  "median_reign_all": 10.2,
+  "ci_all": [
+   9.8,
+   10.5
+  ],
+  "median_reign_beaten": 7.0,
+  "ci_beaten": [
+   6.9,
+   7.3
+  ]
+ },
+ "share_beaten": 0.766,
+ "per_domain": {
+  "pwc.computer-vision": {
+   "records": 5542,
+   "share_beaten": 0.773,
+   "median_reign": 10.2,
+   "ci": [
+    9.8,
+    10.8
+   ]
+  },
+  "pwc.graph": {
+   "records": 249,
+   "share_beaten": 0.755,
+   "median_reign": 15.0,
+   "ci": [
+    14.7,
+    18.0
+   ]
+  },
+  "pwc.misc": {
+   "records": 1498,
+   "share_beaten": 0.748,
+   "median_reign": 9.2,
+   "ci": [
+    8.6,
+    10.2
+   ]
+  },
+  "pwc.natural-language-processing": {
+   "records": 782,
+   "share_beaten": 0.752,
+   "median_reign": 9.9,
+   "ci": [
+    8.7,
+    11.5
+   ]
+  }
+ }
+}

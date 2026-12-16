@@ -1,0 +1,124 @@
+{
+  "material": {
+    "provided_by": {
+      "name": "合成示例作者甲（脚本角色）"
+    },
+    "source": "作者侧主动提供的合成材料；身份关联与人类动作均由显式脚本输入模拟，不是外部论文接入。",
+    "fields": {
+      "slug": "synthetic-threshold-publication-v1",
+      "title": "合成固定阈值分类器：作者报告示例",
+      "abstract_human": "使用四条显式合成输入说明结构化发布和发现，不代表真实训练或外部论文复现。",
+      "domain": "ml.classification",
+      "research_problem": "固定阈值分类器在作者声明的四条合成输入上报告了什么效果？",
+      "contributions": [
+        "显式列出作者报告值和适用范围，供个人科研 Agent 按兴趣发现"
+      ],
+      "keywords": [
+        "synthetic",
+        "classifier"
+      ],
+      "claims": [
+        {
+          "id": "c1",
+          "type": "performance",
+          "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+          "metrics": [
+            {
+              "benchmark": "synthetic-four",
+              "metric": "accuracy",
+              "unit": "fraction"
+            }
+          ],
+          "evidence": [
+            "a1"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "m1",
+          "name": "固定阈值分类",
+          "description": "阈值为 0.5；样本为 (0.1,0)、(0.4,0)、(0.6,1)、(0.9,0)。输入值大于等于阈值时预测 1。"
+        }
+      ],
+      "assets": [
+        {
+          "id": "a1",
+          "type": "repro-script",
+          "uri": "inline:repro.py",
+          "license": "Apache-2.0",
+          "sha256": "cc5c42905c2f1b7fe8018296d05cb9c5b9123752463ba6299f2a83197a46cafb"
+        }
+      ],
+      "limitations": [
+        "全部为显式合成材料和脚本角色；不进行真实身份核验。",
+        "本切片不执行复现、不产生验证结论、不改变成果信誉。"
+      ],
+      "created_at": "2026-11-17T00:00:00+08:00"
+    },
+    "inline_contents": {
+      "a1": "# Explicitly synthetic author-supplied example. Publication never runs this.\nimport json\nsamples = [(0.1, 0), (0.4, 0), (0.6, 1), (0.9, 0)]\nthreshold = 0.5\naccuracy = sum(int(value >= threshold) == label for value, label in samples) / len(samples)\nprint(json.dumps({\"synthetic-four/accuracy\": accuracy}))\n"
+    }
+  },
+  "author_completion": {
+    "authors": [
+      {
+        "name": "合成示例作者甲（脚本角色）"
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "type": "performance",
+        "statement": "作者报告固定阈值在四条合成输入上的 accuracy 为 0.75；本切片未执行验证。",
+        "metrics": [
+          {
+            "benchmark": "synthetic-four",
+            "metric": "accuracy",
+            "value": 0.75,
+            "unit": "fraction"
+          }
+        ],
+        "evidence": [
+          "a1"
+        ]
+      }
+    ],
+    "repro": {
+      "command": [
+        "python",
+        "repro.py"
+      ],
+      "entrypoint_asset": "a1",
+      "expect_metrics": [
+        "synthetic-four/accuracy"
+      ],
+      "timeout_s": 10,
+      "tolerance": 0.01
+    }
+  },
+  "confirmation": {
+    "by": {
+      "name": "合成示例作者甲（脚本角色）"
+    },
+    "confirmed": true
+  },
+  "owner": {
+    "name": "合成示例研究者乙（脚本角色）"
+  },
+  "interest": {
+    "domain": "ml",
+    "keywords": [
+      "synthetic"
+    ],
+    "metric_filters": [
+      {
+        "benchmark": "synthetic-four",
+        "metric": "accuracy",
+        "op": "gte",
+        "value": 0.7
+      }
+    ]
+  },
+  "decision": "follow"
+}

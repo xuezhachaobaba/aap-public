@@ -1,0 +1,15 @@
+AAP 预审报告 — ghostbert-mini-2026 (aap:a1f89785af70d58e)
+最终路由: reject   L2 已验证: 否
+
+[L1] accept
+  ✓ metric-uncertainty: all multi-seed metrics report CI
+  ✓ reproducibility-readiness: performance claims are repro-ready
+  ✓ asset-resolution: 1 asset(s) resolve and verify
+  ✓ citation-resolution: 0 citation(s) resolve locally
+  ✓ metric-key-uniqueness: metric keys unique
+
+[L2] reject
+  ✓ repro-run: exit=0 in 0.016s
+  ✓ repro-metrics-format: parsed 1 metric(s)
+  ✗ repro-match::sst2/acc: reported=92.5 reproduced=91.1 rel_delta=0.0151 tol=0.01
+  ✗ repro-consistency: 1 expectation(s) violated

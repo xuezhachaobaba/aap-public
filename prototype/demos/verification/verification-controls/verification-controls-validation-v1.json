@@ -1,0 +1,131 @@
+{
+  "schema": "aap-verification-controls-validation/1",
+  "recorded_at": "2026-11-17T02:37:52.156333+00:00",
+  "issues": [
+    "https://gitee.com/rivercrab3/aap/issues/IKVQWN",
+    "https://gitee.com/rivercrab3/aap/issues/IKVQWV"
+  ],
+  "snapshot": {
+    "git_head_before_task_commit": "675e7094f924b6bc54084c95ed5b6aad9c13cf22",
+    "spec": "v1.7",
+    "prototype": "0.7.0",
+    "source_sha256": {
+      "prototype/src/aap/__init__.py": "07b3a811c5cd8c29223bb3ac1b391342cf0f1a112b05b04f220093acabcfbd47",
+      "prototype/src/aap/citation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prototype/src/aap/citation/graph.py": "68dd6ff37f3f8bd99e2671c9b1eafa288dda0c14d74c4914d2556cbbb2325618",
+      "prototype/src/aap/cli.py": "b65061487a34e0f861b5690631abfa5545db19f58613009888586e5e7985e060",
+      "prototype/src/aap/collab/__init__.py": "03de07fe635376281201beaf1b86402da98363711e3e0423fc635a9b34300d4e",
+      "prototype/src/aap/collab/swarm.py": "9a7ac1ae9a7db07558d0c3baccff3045204bff92898124a81dcbb09df5675f69",
+      "prototype/src/aap/collab/tasks.py": "6376c3dc1910288371b24f1e1f345f0af9f37311b78832a48941f78da4a8b6d1",
+      "prototype/src/aap/corpus/__init__.py": "da7f398765dadb5a95fe75b26669df11b8b79606cac22bf6e3cb3031f3410867",
+      "prototype/src/aap/corpus/pwc.py": "2d6ee9a82f686be030882167c3f059fc72413c41205d9238782f7c9917a0fd8f",
+      "prototype/src/aap/corpus/temporal.py": "43e9723bba555a6ad36f90ae82eb8700c28172d4ce9a62d1293043583a45d5c6",
+      "prototype/src/aap/demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prototype/src/aap/demo/scenario.py": "4ad2e142c04579ed53bbaf1af09bfc4276f6bc4fd4328ff3787581af93d19645",
+      "prototype/src/aap/demo/seed.py": "bde504da2b118b099b5ec70c4aaca07d86b9899bb44d0217f8e71f63471d85d3",
+      "prototype/src/aap/exchange_actions.py": "b4d2e936e4cbad27057b57db5f4df7aa5e1f1d3cbafeecd2c82e6ac7a57c6c57",
+      "prototype/src/aap/feedback.py": "50588c3a3c9b985f2649d98470fbd481a33799d6a26cf07895b1bf2bc5b726cf",
+      "prototype/src/aap/ids.py": "28af12f9fa8b2896aac7f3a25ace5bd6bfee6ffa956230776a0ec93f25000780",
+      "prototype/src/aap/models/__init__.py": "7f348bcf769420995e119d0ed6d64ab6fe09bf821878a143d5bd9d69679f3758",
+      "prototype/src/aap/models/agent.py": "019633f32fa759e06a31d4adeeddcee1f4454dea645d67021cddab739ce8cae4",
+      "prototype/src/aap/models/artifact.py": "444b2bb909409b69701bb8e9ac61c4511fbf82b1fd2e19c20419204ea188c3e3",
+      "prototype/src/aap/models/query.py": "1e3abdc84abab5ff192a2b208298c81e59b1d5651a01a55c819abb5c7330d8b8",
+      "prototype/src/aap/models/review.py": "a2a2d7d72f6cb18ab3c91fd086dcf8fd9abade8fe183309f0d01085587eeed07",
+      "prototype/src/aap/prompts.py": "246819e41f3ce86eeb03e6573366ddc632bd3cffd8bbc93d4bbe1e92fccbebb8",
+      "prototype/src/aap/registry.py": "f0b72e46a441d446c42faa228c9de3a35f90db51153823a7394ea10a6831af60",
+      "prototype/src/aap/search.py": "1962b89b84fef75ac74ed4b6d5fc9f961b29cfa017a4b0fda876f919e8a88a29",
+      "prototype/src/aap/server/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prototype/src/aap/server/app.py": "8b931c84c49eb909d092ec45583bb7ec11359ab8a8b1ddcec631e593c47c3e1f",
+      "prototype/src/aap/trust/__init__.py": "540d807917b1a7444442dda8d300211e17b7fe9a5b6988b18963b0852d11b87a",
+      "prototype/src/aap/trust/arbitration.py": "9be005091c3277c911ab3a0f2c96a3016463b919c853039c0e87043287ee6cfe",
+      "prototype/src/aap/trust/attestation.py": "41cf98b4d112ab628fe3465a9a42e28cab6184735cec3e65645521a196d6251d",
+      "prototype/src/aap/trust/data_access.py": "e2fdb81349e1008740870bd4ae6e279962a3c49f9ca2b0022aa4837ceabb5131",
+      "prototype/src/aap/trust/freshness.py": "da6631531a44ef560605718943ce69f8f1a5dad801066fc0a0952fd9b41e0401",
+      "prototype/src/aap/trust/llm_arbiter.py": "d29c38b76a21152d33a2e0a5d229bc89215b68121fe73384b64209d300a495c2",
+      "prototype/src/aap/trust/pipeline.py": "4de6f34f18dd9c945f41abad331bb214fc4c0cdf50e2be6cc69de6406fd26d85",
+      "prototype/src/aap/trust/reputation.py": "d75fc4c38f90dd9c5e3e95991f5d4de6883bb84dea19e74ca5bcfda6b579bd17",
+      "prototype/src/aap/verification.py": "55ed631285e4eef915ec9886618022f45b80167d5a49e9b7eaee81cf99b322a5",
+      "prototype/src/aap/verify/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prototype/src/aap/verify/comparison.py": "d16fc7c69fe61f48fd62624ed768c3a667470815c6e5598288e136a378fde2de",
+      "prototype/src/aap/verify/index.py": "63d3630bd2eb5723287792f20a00ce777b0bd50fccb2b2f79f284b00ae2e237c",
+      "prototype/src/aap/verify/repro.py": "957f2649b66f5bf8a5e3d570bf386ef50e9ac599a3982ff29099c12b57c760b9",
+      "prototype/src/aap/verify/runner.py": "061a1d9fa4f36ade937984f2bf512c9dd65fcc5c0b195d52ad5f00e9617e03d4",
+      "prototype/src/aap/verify/static_checks.py": "6951803c9808842e3a2c01f28e4585350d42c91ccd5c187545c317d91279c669",
+      "prototype/src/aap/workflow.py": "a5141e96fbaf66d1959c4f52ce73a001c6e03ec400974a6826ee2056ecda16b6",
+      "prototype/scripts/run_verification_demo.py": "254d6ca7f118da60846b5766214fb4214e0378ac6cc64b967b24a3a039d4bdea",
+      "prototype/scripts/feedback_controls.py": "9ad3e65b9427ff90bc4a72223edaedbfd3fe579d5017ec6ad240b7d9f1214da7",
+      "prototype/scripts/verification_controls.py": "46449f76025ff8b4b2810ffeb550941ef029d456ecbb2d12858b000e98185fd1",
+      "prototype/tests/test_blocked_verification_workflow.py": "1bba388ad435db8eada61be9881179303e32714da62468af273d94237618de75",
+      "prototype/tests/test_report_feedback_workflow.py": "65119bbbe2874325fc8a840aa13d883e3b291a76a4ca31cb5ca5af630dd111ee"
+    }
+  },
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/mnt/hdd/students/xzz/aap/scratch/ikvqwi-workflow/.venv/bin/python",
+    "tmpdir": "/mnt/hdd/students/xzz/aap/scratch/ikvqwn-ikvqwv/final-validation-01/tmp"
+  },
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "241",
+    "time": "12.375",
+    "timestamp": "2026-11-17T02:37:39.555161+00:00",
+    "hostname": "185289b3c1b6"
+  },
+  "typecheck_scope": "Nine affected execution/CLI/demo entrypoints; not the entire historical repository.",
+  "checks": [
+    {
+      "command": [
+        "/mnt/hdd/students/xzz/aap/scratch/ikvqwi-workflow/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--follow-imports=silent",
+        "--ignore-missing-imports",
+        "--cache-dir",
+        "/mnt/hdd/students/xzz/aap/scratch/ikvqwn-ikvqwv/final-validation-01/mypy-cache",
+        "src/aap/workflow.py",
+        "src/aap/verification.py",
+        "src/aap/feedback.py",
+        "src/aap/exchange_actions.py",
+        "src/aap/cli.py",
+        "src/aap/verify/repro.py",
+        "scripts/run_verification_demo.py",
+        "scripts/feedback_controls.py",
+        "scripts/verification_controls.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Success: no issues found in 9 source files\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/hdd/students/xzz/aap/scratch/ikvqwi-workflow/.venv/bin/python",
+        "-m",
+        "pytest",
+        "--basetemp=/mnt/hdd/students/xzz/aap/scratch/ikvqwn-ikvqwv/final-validation-01/pytest",
+        "--junitxml=/mnt/hdd/students/xzz/aap/scratch/ikvqwn-ikvqwv/final-validation-01/pytest.xml",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 29%]\n........................................................................ [ 59%]\n........................................................................ [ 89%]\n.........................                                                [100%]\n=============================== warnings summary ===============================\ntests/test_graph_collab_server.py::TestServer::test_root\n  /mnt/hdd/students/xzz/aap/scratch/ikvqwi-workflow/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n241 passed, 1 warning in 12.40s\n",
+      "stderr": ""
+    }
+  ],
+  "demo": {
+    "path": "prototype/demos/verification-controls-v1.json",
+    "sha256": "a5080bf8db04c41328bc9ab033cdfda386fc00521c5f8d8d2963745f2f0fbc34",
+    "script_exit_code": 0,
+    "raw_output": "scratch/ikvqwn-ikvqwv/demo-run-01.stdout.json"
+  },
+  "raw_logs": {
+    "directory": "scratch/ikvqwn-ikvqwv/final-validation-01",
+    "junit": "scratch/ikvqwn-ikvqwv/final-validation-01/pytest.xml"
+  },
+  "limits": [
+    "Real synthetic CPU inference and controlled role inputs; no training, external scientific reproduction or real-user benefit claim.",
+    "Self-declared capacity and human principals; wall time enforced, no production authentication or resource isolation.",
+    "The complete demonstration archive is owner-local; only individually authorized report snapshots and attestations are shared."
+  ]
+}

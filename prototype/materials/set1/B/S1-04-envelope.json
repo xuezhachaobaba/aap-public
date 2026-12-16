@@ -1,0 +1,89 @@
+{
+ "schema_id": "aap-artifact/1.0",
+ "slug": "vit-mini-2026",
+ "title": "ViT-Mini: Tiny Transformers, Big Crops",
+ "abstract_human": "A tiny vision transformer reaches 86.2% top-1 on ToyImgNet.",
+ "domain": "cv.image-classification",
+ "research_problem": "tiny transformers",
+ "contributions": [
+  "a tiny transformer recipe"
+ ],
+ "authors": [
+  {
+   "name": "study author",
+   "kind": "human",
+   "orcid": null,
+   "agent_id": null,
+   "contribution": null,
+   "principal": null,
+   "generation": null
+  }
+ ],
+ "keywords": [],
+ "claims": [
+  {
+   "id": "c1",
+   "type": "performance",
+   "statement": "top-1 accuracy on ToyImgNet",
+   "metrics": [
+    {
+     "benchmark": "toyimgnet",
+     "metric": "top1_acc",
+     "value": 86.2,
+     "unit": null,
+     "dataset_doi": null,
+     "ci_low": null,
+     "ci_high": null,
+     "n_seeds": 5,
+     "higher_is_better": true,
+     "environment": {}
+    }
+   ],
+   "evidence": [],
+   "sota": null,
+   "sota_scope": {},
+   "responsible": null
+  }
+ ],
+ "methods": [],
+ "assets": [
+  {
+   "id": "a1",
+   "type": "repro-script",
+   "uri": "inline:repro.py",
+   "license": null,
+   "sha256": "c42c0097912e05f6f606bd8494892b439e2852144497f876438e37c1432cd111",
+   "version": null,
+   "run_record": null
+  }
+ ],
+ "repro": {
+  "command": [
+   "python",
+   "repro.py"
+  ],
+  "entrypoint_asset": "a1",
+  "timeout_s": 30,
+  "expect_metrics": [
+   "toyimgnet/top1_acc"
+  ],
+  "tolerance": 0.01,
+  "venue": "local-sandbox",
+  "requires_datasets": [],
+  "resources": null
+ },
+ "citations": [],
+ "datasets": [],
+ "guide": null,
+ "limitations": [
+  "single benchmark",
+  "no CI reported"
+ ],
+ "ethics": null,
+ "license": null,
+ "version": "1.0.0",
+ "evidence_provenance": "submission",
+ "supersedes": null,
+ "usage_policy": null,
+ "created_at": "2026-10-26T18:08:08.542947Z"
+}

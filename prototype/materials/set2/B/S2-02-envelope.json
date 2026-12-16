@@ -1,0 +1,86 @@
+{
+ "schema_id": "aap-artifact/1.0",
+ "slug": "bert-mini-2026",
+ "title": "BERT-Mini: Distilled Sentiment Encoder",
+ "abstract_human": "Distillation into 4 layers gives 91.8% on SST-2 — new state of the art.",
+ "domain": "nlp.text-classification",
+ "research_problem": "model distillation",
+ "contributions": [
+  "4-layer distillation"
+ ],
+ "authors": [
+  {
+   "name": "study author",
+   "kind": "human",
+   "orcid": null,
+   "agent_id": null,
+   "contribution": null,
+   "principal": null,
+   "generation": null
+  }
+ ],
+ "keywords": [],
+ "claims": [
+  {
+   "id": "c1",
+   "type": "performance",
+   "statement": "state-of-the-art accuracy on SST-2",
+   "metrics": [
+    {
+     "benchmark": "sst2",
+     "metric": "acc",
+     "value": 91.8,
+     "unit": null,
+     "dataset_doi": null,
+     "ci_low": 91.5,
+     "ci_high": 92.1,
+     "n_seeds": 5,
+     "higher_is_better": true,
+     "environment": {}
+    }
+   ],
+   "evidence": [],
+   "sota": true,
+   "sota_scope": {},
+   "responsible": null
+  }
+ ],
+ "methods": [],
+ "assets": [
+  {
+   "id": "a1",
+   "type": "repro-script",
+   "uri": "inline:repro.py",
+   "license": null,
+   "sha256": "efb01d6cf24b0b97fcb4489ca6d5d378f5b481458e161ffcd3e9f2d93c339be8",
+   "version": null,
+   "run_record": null
+  }
+ ],
+ "repro": {
+  "command": [
+   "python",
+   "repro.py"
+  ],
+  "entrypoint_asset": "a1",
+  "timeout_s": 30,
+  "expect_metrics": [
+   "sst2/acc"
+  ],
+  "tolerance": 0.01,
+  "venue": "local-sandbox",
+  "requires_datasets": [],
+  "resources": null
+ },
+ "citations": [],
+ "datasets": [],
+ "guide": null,
+ "limitations": [],
+ "ethics": null,
+ "license": null,
+ "version": "1.0.0",
+ "evidence_provenance": "submission",
+ "supersedes": null,
+ "usage_policy": null,
+ "created_at": "2026-10-26T18:08:08.619650Z"
+}

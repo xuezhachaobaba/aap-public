@@ -1,0 +1,100 @@
+{
+ "_meta": {
+  "source": "pwc-archive/evaluation-tables (CC-BY-SA) via hf-mirror, 4 shards",
+  "built_at": "2026-09-27 10:08:05",
+  "note": "all values are third-party archived reports; nothing here is a real training run, and L2 never executes for external evidence"
+ },
+ "corpus": {
+  "leaderboard_rows_parsed": 54301,
+  "distinct_leaderboards": 7879,
+  "candidate_groups": 28191,
+  "envelopes_built": 2000,
+  "envelopes_with_code_asset": 1798,
+  "paper_date_min": "2002-05-17",
+  "paper_date_max": "2025-09-24",
+  "total_metrics": 30344
+ },
+ "arm_a_submission_refusal": {
+  "envelopes": 2000,
+  "refused_as_submission": 2000,
+  "refusal_rate": 1.0,
+  "reason_histogram": {
+   "Value error, empirical claims require a reproduction contract": 2000
+  }
+ },
+ "arm_b_external_routing": {
+  "registered": 2000,
+  "aid_collisions": 0,
+  "registration_seconds": 0.31,
+  "registration_ms_per_artifact": 0.15,
+  "review_sample": 200,
+  "verdict_distribution": {
+   "needs-human": 199,
+   "reject": 1
+  },
+  "l1_reproducibility_readiness": {
+   "warn": 200
+  },
+  "verified_fraction": 0.0,
+  "review_ms_per_artifact": 98.62
+ },
+ "arm_c_sota_consistency": {
+  "keys_total": 7267,
+  "keys_direction_conflicts": 0,
+  "keys_eligible": 3048,
+  "keys_tested": 300,
+  "variants_tested": 600,
+  "agreement": 600,
+  "disagreement": 0,
+  "top_variants_passed": "300/300",
+  "non_top_variants_falsified": "300/300",
+  "disagreement_examples": []
+ },
+ "arm_c_scale_curve": [
+  {
+   "corpus_size": 100,
+   "register_ms_per_artifact": 0.341,
+   "index_build_ms": 15.1,
+   "index_keys": 1120,
+   "l3_sota_linear_ms_median": 32.61,
+   "l3_sota_indexed_ms_median": 0.203,
+   "probes": 20
+  },
+  {
+   "corpus_size": 250,
+   "register_ms_per_artifact": 0.268,
+   "index_build_ms": 28.0,
+   "index_keys": 2408,
+   "l3_sota_linear_ms_median": 72.53,
+   "l3_sota_indexed_ms_median": 0.204,
+   "probes": 20
+  },
+  {
+   "corpus_size": 500,
+   "register_ms_per_artifact": 0.22,
+   "index_build_ms": 43.3,
+   "index_keys": 3678,
+   "l3_sota_linear_ms_median": 132.98,
+   "l3_sota_indexed_ms_median": 0.205,
+   "probes": 20
+  },
+  {
+   "corpus_size": 1000,
+   "register_ms_per_artifact": 0.195,
+   "index_build_ms": 77.0,
+   "index_keys": 5311,
+   "l3_sota_linear_ms_median": 248.43,
+   "l3_sota_indexed_ms_median": 0.207,
+   "probes": 20
+  },
+  {
+   "corpus_size": 2000,
+   "register_ms_per_artifact": 0.167,
+   "index_build_ms": 103.3,
+   "index_keys": 7267,
+   "l3_sota_linear_ms_median": 470.09,
+   "l3_sota_indexed_ms_median": 0.208,
+   "probes": 20
+  }
+ ]
+}

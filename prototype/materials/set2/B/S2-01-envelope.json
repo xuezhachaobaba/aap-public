@@ -1,0 +1,88 @@
+{
+ "schema_id": "aap-artifact/1.0",
+ "slug": "lstm-baseline-2026",
+ "title": "LSTM-S: A Strong Shallow Baseline for SST-2",
+ "abstract_human": "A shallow biLSTM with attention reaches 90.1% accuracy on SST-2.",
+ "domain": "nlp.text-classification",
+ "research_problem": "text classification baselines",
+ "contributions": [
+  "a shallow baseline"
+ ],
+ "authors": [
+  {
+   "name": "study author",
+   "kind": "human",
+   "orcid": null,
+   "agent_id": null,
+   "contribution": null,
+   "principal": null,
+   "generation": null
+  }
+ ],
+ "keywords": [],
+ "claims": [
+  {
+   "id": "c1",
+   "type": "performance",
+   "statement": "accuracy on SST-2",
+   "metrics": [
+    {
+     "benchmark": "sst2",
+     "metric": "acc",
+     "value": 90.1,
+     "unit": null,
+     "dataset_doi": null,
+     "ci_low": 89.8,
+     "ci_high": 90.4,
+     "n_seeds": 5,
+     "higher_is_better": true,
+     "environment": {}
+    }
+   ],
+   "evidence": [],
+   "sota": null,
+   "sota_scope": {},
+   "responsible": null
+  }
+ ],
+ "methods": [],
+ "assets": [
+  {
+   "id": "a1",
+   "type": "repro-script",
+   "uri": "inline:repro.py",
+   "license": null,
+   "sha256": "d38786805b95130c58c4f1c6642b2c57e1b59eb6919c029d17c5a275e34588e4",
+   "version": null,
+   "run_record": null
+  }
+ ],
+ "repro": {
+  "command": [
+   "python",
+   "repro.py"
+  ],
+  "entrypoint_asset": "a1",
+  "timeout_s": 30,
+  "expect_metrics": [
+   "sst2/acc"
+  ],
+  "tolerance": 0.01,
+  "venue": "local-sandbox",
+  "requires_datasets": [],
+  "resources": null
+ },
+ "citations": [],
+ "datasets": [],
+ "guide": null,
+ "limitations": [
+  "English only"
+ ],
+ "ethics": null,
+ "license": null,
+ "version": "1.0.0",
+ "evidence_provenance": "submission",
+ "supersedes": null,
+ "usage_policy": null,
+ "created_at": "2026-10-26T18:08:08.619364Z"
+}

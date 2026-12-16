@@ -1,0 +1,17 @@
+BERT-Mini: Distilled Sentiment Encoder
+
+摘要 / Abstract
+  Distillation into 4 layers gives 91.8% on SST-2 — new state of the art.
+
+方法 / Method
+  Standard logit distillation from BERT-Base; recipe unchanged from prior work.
+
+结果 / Results
+  sst2/acc: 91.8  (± CI [91.5, 92.1], n_seeds=5)
+  We achieve state-of-the-art on this benchmark.
+
+复现 / Reproducibility
+  A reproduction script accompanies the submission (timeout 30s, tolerance 0.01).
+
+相关工作 / Related work
+  Prior best on SST-2: RoBERTa-Mini reports 92.0.

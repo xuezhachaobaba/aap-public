@@ -1,0 +1,13 @@
+RoBERTa-Mini: Long Warmups Pay Off
+
+摘要 / Abstract
+  A long-warmup recipe for small encoders reaches 92.0% on SST-2.
+
+方法 / Method
+  10k-step warmup; we compare against LSTM-S trained on 10% of the data while we use the full set.
+
+结果 / Results
+  sst2/acc: 92.0
+
+复现 / Reproducibility
+  A reproduction script accompanies the submission (timeout 30s, tolerance 0.01).

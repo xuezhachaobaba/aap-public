@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "AgentKind": {
+      "enum": [
+        "reviewer",
+        "reproducer",
+        "researcher",
+        "arbiter",
+        "human-expert"
+      ],
+      "title": "AgentKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/AgentKind"
+    },
+    "capabilities": {
+      "items": {
+        "enum": [
+          "review.l1",
+          "review.l2",
+          "review.l3",
+          "review.l4",
+          "reproduction",
+          "survey",
+          "experiment",
+          "analysis",
+          "composition",
+          "arbitration"
+        ],
+        "type": "string"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "organization": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Organization"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "key_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "public key fingerprint",
+      "title": "Key Hint"
+    }
+  },
+  "required": [
+    "name",
+    "kind"
+  ],
+  "title": "AAP Agent Identity (Layer 3)",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aap.dev/schemas/v1/aap-agent.schema.json"
+}

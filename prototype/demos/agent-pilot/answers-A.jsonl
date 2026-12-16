@@ -1,0 +1,20 @@
+{"task_id": "A01", "best_model": "xpatch", "best_value": 0.315, "claim_holds": false}
+{"task_id": "A02", "best_model": "lgfn", "best_value": 0.939, "claim_holds": false, "note": "tie with iseebetter at 0.939"}
+{"task_id": "A03", "best_model": "videogpt", "best_value": 3.39, "claim_holds": false}
+{"task_id": "A04", "best_model": "pair-vpr-p", "best_value": 100.0, "claim_holds": false}
+{"task_id": "A05", "best_model": "core-reid-v2", "best_value": 79.8, "claim_holds": false}
+{"task_id": "A06", "best_model": "adatad-videomaev2-giant", "best_value": 89.7, "claim_holds": false}
+{"task_id": "A07", "best_model": "uniworld-v1", "best_value": 2.96, "claim_holds": false}
+{"task_id": "A08", "best_model": "hand4whole", "best_value": 7.7, "claim_holds": false, "note": "tie with pose2mesh; per stated direction (higher better)"}
+{"task_id": "A09", "best_model": "top-down", "best_value": 99.46, "claim_holds": false}
+{"task_id": "A10", "best_model": "xpatch", "best_value": 0.275, "claim_holds": false}
+{"task_id": "A11", "best_model": "ema-vfi", "best_value": 36.64, "claim_holds": false}
+{"task_id": "A12", "best_model": "pllava-34b", "best_value": 3.2, "claim_holds": false}
+{"task_id": "A13", "best_model": "ptv3-ppt", "best_value": 80.1, "claim_holds": false}
+{"task_id": "A14", "best_model": "nlinear", "best_value": 0.226, "claim_holds": false}
+{"task_id": "A15", "best_model": "human-crowdsourced", "best_value": 0.857, "claim_holds": false}
+{"task_id": "A16", "best_model": "truncated-krylov", "best_value": 81.92, "claim_holds": false}
+{"task_id": "A17", "best_model": "core-reid", "best_value": 94.4, "claim_holds": false}
+{"task_id": "A18", "best_model": "bagel-nhr-edit", "best_value": 3.39, "claim_holds": false}
+{"task_id": "A19", "best_model": "birefnet-hrsod-uhrsd", "best_value": 0.98, "claim_holds": false}
+{"task_id": "A20", "best_model": "caranet", "best_value": 0.968, "claim_holds": false}

@@ -1,0 +1,21 @@
+AAP 预审报告 — bert-mini-2026 (aap:0064e22893eaa865)
+最终路由: minor-revision   L2 已验证: 是
+
+[L1] minor-revision
+  ✓ metric-uncertainty: all multi-seed metrics report CI
+  ✓ reproducibility-readiness: performance claims are repro-ready
+  ✓ asset-resolution: 1 asset(s) resolve and verify
+  ✓ citation-resolution: 0 citation(s) resolve locally
+  ✓ metric-key-uniqueness: metric keys unique
+  △ limitations-declared: no limitations declared
+
+[L2] accept
+  ✓ repro-run: exit=0 in 0.017s
+  ✓ repro-metrics-format: parsed 1 metric(s)
+  ✓ repro-match::sst2/acc: reported=91.8 reproduced=91.8 rel_delta=0.0000 tol=0.01
+  ✓ repro-consistency: all expectations within tolerance
+
+[L3] minor-revision
+  ✓ ci-sanity::sst2/acc: value=91.8 ci=[91.5, 92.1]
+  ✗ sota::sst2/acc: SOTA falsified by [('ghostbert-mini-2026', 92.5), ('roberta-mini-2026', 92.0)]
+  ✓ citation-consistency: reproduces citations are numerically consistent

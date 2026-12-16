@@ -1,0 +1,24 @@
+{
+ "_meta": {
+  "design": "between-key within-agent: A=prose/20 keys, B=typed tables/20 disjoint keys",
+  "agent": "GLM-5.3 self-administered, no tools; single-model pilot",
+  "caveats": [
+   "possible ceiling effects",
+   "no latency measured",
+   "direction per archive declaration (pa-mpjpe declared higher-better though semantically an error)"
+  ],
+  "conclusion": "ceiling effect: both arms 20/20 on all three questions — no measurable accuracy difference at n≈10 peers per leaderboard. The typed representation's demonstrated value lies at scale and composition (S1–S3 handled 2,000 envelopes: temporal audit, gap discovery, queries), not in single-leaderboard reading comprehension. Harder tasks (100+ rows, cross-document aggregation) are the follow-up; this pilot rules out the trivial-reading advantage."
+ },
+ "A_prose": {
+  "n": 20,
+  "Q1_best_model": 20,
+  "Q2_claim": 20,
+  "Q3_value_exact": 20
+ },
+ "B_typed": {
+  "n": 20,
+  "Q1_best_model": 20,
+  "Q2_claim": 20,
+  "Q3_value_exact": 20
+ }
+}

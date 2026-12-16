@@ -1,0 +1,1362 @@
+{
+  "_meta": {
+    "audit": "IKVQWB / T03 legacy-evidence-audit-v1",
+    "audited_on": "2026-11-17 (Asia/Shanghai)",
+    "fixed_evidence_commit": "0eda9368344c77dd5c35fcd78eb1a9f0889c48ef",
+    "protocol": "v1.7",
+    "prototype": "v0.7.0",
+    "paper_snapshot": "v6 bilingual",
+    "method": "Read existing outputs and source; exact threshold calculation; rescore stored arbitration answers. No external-data reconstruction or new LLM calls.",
+    "generator": "scratch/ikvqwb-legacy-evidence/audit_legacy_evidence.py",
+    "limits": "Extracts preserve historical self-reports. Interpretation, errata and unresolved causes are in the companion audit report; this file does not independently validate archived research values or author participation."
+  },
+  "sources": [
+    {
+      "path": "prototype/demos/pwc-experiment-v1.json",
+      "sha256": "80f8407da368093c4d7fe061e5747853a37e51134069954290eaf74f5f68a8da",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/scale-benchmark-v1.json",
+      "sha256": "8706eddbad7e0b8f6d2aeb2f561f2a77f49fc167ea064b9a7d0e063b7732851c",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/pwc-studies-v1.json",
+      "sha256": "9ed94d9b371bff4c718f984de0e8b169c668f1c674199926c749ecb8a2f9aa2c",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/temporal-robustness-v1.json",
+      "sha256": "207c559655800a887d66bed3c911a0ce016b65d8f944880d0c6442e644736d3e",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/agent-pilot/results.json",
+      "sha256": "f582997796faee3369ec9d5da80f53090a3e35c4e3791cc9c423c7e2161906ac",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/agent-pilot/arxiv-abstracts.json",
+      "sha256": "24b99333c364324f936cac8196eabc2c2c3725468491894e9a03ea9e42250b6a",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/envelope-authoring-pilot-v1.json",
+      "sha256": "84b3bf702152b5b758a1013ebb2b10701012fa2b6822eb4413f95ac7dc5fad11",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/llm-arbiter-results-v1.json",
+      "sha256": "43672155e4cc0c70e26f208a54a545f0e6d490a6952f02f63f8763f5afe95286",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/llm-arbiter-cases.jsonl",
+      "sha256": "63320f5fabf0bb497df8333e172b076a533ae6fec200557b83f6530b498e8604",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/llm-arbiter-cases-run2.jsonl",
+      "sha256": "8ecaabd39444bde40e93ef16e576cbefb3bca9ed3fea29a0e0baa40777b37a47",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/llm-arbiter-run1.jsonl",
+      "sha256": "b0dd9c10d23de12a5210a221f89fb1ae9811b46b4481980074ef44a04447de5a",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/llm-arbiter-run2.jsonl",
+      "sha256": "d8a09284a136396ee4c315be97a7d4ee4984007b7b895802973293a7fd218a9d",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/demos/attestation-sim-v1.json",
+      "sha256": "ef2a6b8c8bf78bf152eead1a0b1e889167fdb661ad68461beca1de867c21d4f5",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/scripts/run_pwc_experiments.py",
+      "sha256": "50027cf5d18d2ceac87db1ee12d58668c997ece76d8c5673412be956dd8f9837",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/scripts/run_pwc_studies.py",
+      "sha256": "3b0f148d4048ba40509f9dcd20fd9ea3bfe4063f00aaa414eb8a1434893876e6",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/scripts/bench_scale.py",
+      "sha256": "f7f8cfafa35e82778de93ed721d04ff18bf3b590fdb93043d788917c4888e5ef",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/scripts/gen_agent_pilot_tasks.py",
+      "sha256": "9f8773ff64c280c456c2791e67aba45afbb36ac79487edd8314a030e3823d976",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/scripts/gen_arbiter_cases.py",
+      "sha256": "29f95d14cc9cf7b4c132530a383af60c5e6032f6f7b240a0fed78b8af3016cc1",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/scripts/run_attestation_simulation.py",
+      "sha256": "fb168bea8fbc9b9fffb046a39cd96c6a376465af655dd01361da1b38262fa8fd",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/corpus/pwc.py",
+      "sha256": "2d6ee9a82f686be030882167c3f059fc72413c41205d9238782f7c9917a0fd8f",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/corpus/temporal.py",
+      "sha256": "43e9723bba555a6ad36f90ae82eb8700c28172d4ce9a62d1293043583a45d5c6",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/citation/graph.py",
+      "sha256": "68dd6ff37f3f8bd99e2671c9b1eafa288dda0c14d74c4914d2556cbbb2325618",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/collab/swarm.py",
+      "sha256": "9a7ac1ae9a7db07558d0c3baccff3045204bff92898124a81dcbb09df5675f69",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/verify/index.py",
+      "sha256": "63d3630bd2eb5723287792f20a00ce777b0bd50fccb2b2f79f284b00ae2e237c",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/verify/repro.py",
+      "sha256": "8d46003507cca19ed668ac0bb124f15040df380203910bda5606171f8b1c43ee",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/verify/runner.py",
+      "sha256": "f16c88a5d2eceaba31b38eb6903adcbb4d3dd6421220ef133f74899bf56aeef8",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/trust/pipeline.py",
+      "sha256": "ad730f95cae5a67970080b404216df348cf4766c299dc1da2f072ce8467901e7",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/trust/reputation.py",
+      "sha256": "d75fc4c38f90dd9c5e3e95991f5d4de6883bb84dea19e74ca5bcfda6b579bd17",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/trust/attestation.py",
+      "sha256": "41cf98b4d112ab628fe3465a9a42e28cab6184735cec3e65645521a196d6251d",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/trust/llm_arbiter.py",
+      "sha256": "d29c38b76a21152d33a2e0a5d229bc89215b68121fe73384b64209d300a495c2",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/cli.py",
+      "sha256": "84490e41b52bc6fce0f87ec95a04b2f7fc882003a927aab53b9706384c9f4c2e",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/src/aap/server/app.py",
+      "sha256": "8b931c84c49eb909d092ec45583bb7ec11359ab8a8b1ddcec631e593c47c3e1f",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/tests/test_verify_trust.py",
+      "sha256": "5bc87e4eaf5acb6b5c3e95f9b91c7cda884bfa96eebac8e1eb47099c0b37fc79",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/tests/test_v16_semantics.py",
+      "sha256": "a8944f8efd40887bb521affabcacf4901fd34ba300075d2c70597188cbfa8689",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "prototype/tests/test_v17_semantics.py",
+      "sha256": "b9ecb9680117a988371c78690829350f79ab93470ac9ad0967ee3fb64946f5b5",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "spec/AAP-Spec-v1.6.md",
+      "sha256": "70aebbb7e846d27d552edb11d7d1dfcc80f2c5c52540c42b8f174e926fd71436",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "spec/AAP-Spec-v1.7.md",
+      "sha256": "a68ebcfdee0101edc4d39f540c1a26b6397a4e50cdfe6735ade9e3e9ab99d403",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "paper/aap-paper-v6.tex",
+      "sha256": "8f1eafc5a4557d2c7f1c8b9c7a34e579b44eaa3dd2ae14075879ae3ae78504aa",
+      "matches_fixed_baseline": true
+    },
+    {
+      "path": "paper/aap-paper-v6-zh.tex",
+      "sha256": "3b0d0520381e0ac730fdd7d1afc98f8caa509168c62d9bac1d2de6208a6d552d",
+      "matches_fixed_baseline": true
+    }
+  ],
+  "observations": {
+    "C6_corpus": {
+      "source": "prototype/demos/pwc-experiment-v1.json",
+      "json_pointer": "/corpus",
+      "value": {
+        "leaderboard_rows_parsed": 54301,
+        "distinct_leaderboards": 7879,
+        "candidate_groups": 28191,
+        "envelopes_built": 2000,
+        "envelopes_with_code_asset": 1798,
+        "paper_date_min": "2002-05-17",
+        "paper_date_max": "2025-09-24",
+        "total_metrics": 30344
+      }
+    },
+    "C6_submission_refusal": {
+      "source": "prototype/demos/pwc-experiment-v1.json",
+      "json_pointer": "/arm_a_submission_refusal",
+      "value": {
+        "envelopes": 2000,
+        "refused_as_submission": 2000,
+        "refusal_rate": 1.0,
+        "reason_histogram": {
+          "Value error, empirical claims require a reproduction contract": 2000
+        }
+      }
+    },
+    "C6_external_routing": {
+      "source": "prototype/demos/pwc-experiment-v1.json",
+      "json_pointer": "/arm_b_external_routing",
+      "value": {
+        "registered": 2000,
+        "aid_collisions": 0,
+        "registration_seconds": 0.31,
+        "registration_ms_per_artifact": 0.15,
+        "review_sample": 200,
+        "verdict_distribution": {
+          "needs-human": 199,
+          "reject": 1
+        },
+        "l1_reproducibility_readiness": {
+          "warn": 200
+        },
+        "verified_fraction": 0.0,
+        "review_ms_per_artifact": 98.62
+      }
+    },
+    "C6_constructed_sota": {
+      "source": "prototype/demos/pwc-experiment-v1.json",
+      "json_pointer": "/arm_c_sota_consistency",
+      "value": {
+        "keys_total": 7267,
+        "keys_direction_conflicts": 0,
+        "keys_eligible": 3048,
+        "keys_tested": 300,
+        "variants_tested": 600,
+        "agreement": 600,
+        "disagreement": 0,
+        "top_variants_passed": "300/300",
+        "non_top_variants_falsified": "300/300",
+        "disagreement_examples": []
+      }
+    },
+    "C7_real_scale": {
+      "source": "prototype/demos/pwc-experiment-v1.json",
+      "json_pointer": "/arm_c_scale_curve",
+      "value": [
+        {
+          "corpus_size": 100,
+          "register_ms_per_artifact": 0.341,
+          "index_build_ms": 15.1,
+          "index_keys": 1120,
+          "l3_sota_linear_ms_median": 32.61,
+          "l3_sota_indexed_ms_median": 0.203,
+          "probes": 20
+        },
+        {
+          "corpus_size": 250,
+          "register_ms_per_artifact": 0.268,
+          "index_build_ms": 28.0,
+          "index_keys": 2408,
+          "l3_sota_linear_ms_median": 72.53,
+          "l3_sota_indexed_ms_median": 0.204,
+          "probes": 20
+        },
+        {
+          "corpus_size": 500,
+          "register_ms_per_artifact": 0.22,
+          "index_build_ms": 43.3,
+          "index_keys": 3678,
+          "l3_sota_linear_ms_median": 132.98,
+          "l3_sota_indexed_ms_median": 0.205,
+          "probes": 20
+        },
+        {
+          "corpus_size": 1000,
+          "register_ms_per_artifact": 0.195,
+          "index_build_ms": 77.0,
+          "index_keys": 5311,
+          "l3_sota_linear_ms_median": 248.43,
+          "l3_sota_indexed_ms_median": 0.207,
+          "probes": 20
+        },
+        {
+          "corpus_size": 2000,
+          "register_ms_per_artifact": 0.167,
+          "index_build_ms": 103.3,
+          "index_keys": 7267,
+          "l3_sota_linear_ms_median": 470.09,
+          "l3_sota_indexed_ms_median": 0.208,
+          "probes": 20
+        }
+      ]
+    },
+    "C7_synthetic_scale": {
+      "source": "prototype/demos/scale-benchmark-v1.json",
+      "json_pointer": "",
+      "value": {
+        "_meta": {
+          "corpus": "deterministic synthetic envelopes, seed 20260924",
+          "note": "measures protocol routing cost on synthetic values only"
+        },
+        "rows": [
+          {
+            "corpus_size": 1000,
+            "register_ms_per_artifact": 0.077,
+            "index_build_ms": 8.7,
+            "index_keys": 100,
+            "l3_sota_linear_ms_median": 16.12,
+            "l3_sota_indexed_ms_median": 0.015,
+            "probes": 20
+          },
+          {
+            "corpus_size": 2000,
+            "register_ms_per_artifact": 0.067,
+            "index_build_ms": 17.1,
+            "index_keys": 100,
+            "l3_sota_linear_ms_median": 32.31,
+            "l3_sota_indexed_ms_median": 0.02,
+            "probes": 20
+          },
+          {
+            "corpus_size": 5000,
+            "register_ms_per_artifact": 0.067,
+            "index_build_ms": 43.5,
+            "index_keys": 100,
+            "l3_sota_linear_ms_median": 80.0,
+            "l3_sota_indexed_ms_median": 0.032,
+            "probes": 20
+          },
+          {
+            "corpus_size": 10000,
+            "register_ms_per_artifact": 0.074,
+            "index_build_ms": 86.3,
+            "index_keys": 100,
+            "l3_sota_linear_ms_median": 163.31,
+            "l3_sota_indexed_ms_median": 0.065,
+            "probes": 20
+          }
+        ]
+      }
+    },
+    "C8_temporal_counts": {
+      "source": "prototype/demos/pwc-studies-v1.json",
+      "json_pointer": "/s1_sota_temporal",
+      "projection": "Scalar fields only; nested objects and arrays omitted.",
+      "value": {
+        "keys_analysed": 1889,
+        "record_setters_total": 8071,
+        "records_beaten": 6182,
+        "records_still_reigning": 1889,
+        "share_beaten": 0.766,
+        "reign_months_median_all": 10.2,
+        "reign_months_median_beaten": 7.0,
+        "reign_months_p90_beaten": 25.6,
+        "time_walk_vs_index_disagreements": 5,
+        "disagreements_explained_by_undated_peers": 4
+      }
+    },
+    "C8_disagreement_details": {
+      "source": "prototype/demos/pwc-studies-v1.json",
+      "json_pointer": "/s1_sota_temporal/disagreement_details",
+      "value": [
+        {
+          "key": "pwc.image-manipulation-localization.casia-v1/average-pixel-f1-fixed-threshold",
+          "setter": "mantranet",
+          "record_date": "2019-06-01",
+          "reigning": true,
+          "strictly_better_peers": [
+            [
+              "undated",
+              0.112
+            ]
+          ]
+        },
+        {
+          "key": "pwc.image-manipulation-localization.cocoglide/average-pixel-f1-fixed-threshold",
+          "setter": "cat-net-v2",
+          "record_date": "2021-08-30",
+          "reigning": true,
+          "strictly_better_peers": [
+            [
+              "undated",
+              0.298
+            ]
+          ]
+        },
+        {
+          "key": "pwc.image-manipulation-localization.coverage/average-pixel-f1-fixed-threshold",
+          "setter": "mantranet",
+          "record_date": "2019-06-01",
+          "reigning": true,
+          "strictly_better_peers": [
+            [
+              "undated",
+              0.235
+            ]
+          ]
+        },
+        {
+          "key": "pwc.image-manipulation-localization.dso-1/average-pixel-f1-fixed-threshold",
+          "setter": "cr-cnn",
+          "record_date": "2019-11-19",
+          "reigning": true,
+          "strictly_better_peers": [
+            [
+              "undated",
+              0.233
+            ]
+          ]
+        },
+        {
+          "key": "pwc.referring-expression-segmentation.refcoco-val/mean-iou",
+          "setter": "deris-l",
+          "record_date": "2025-07-02",
+          "reigning": false,
+          "strictly_better_peers": [
+            [
+              "2025-07-02",
+              85.72
+            ]
+          ]
+        }
+      ]
+    },
+    "C8_robustness": {
+      "source": "prototype/demos/temporal-robustness-v1.json",
+      "json_pointer": "",
+      "value": {
+        "_meta": {
+          "bootstrap": "5000 resamples, percentile 95% CI; reigns from dated keys (≥5 entries)"
+        },
+        "global": {
+          "n_records": 8071,
+          "median_reign_all": 10.2,
+          "ci_all": [
+            9.8,
+            10.5
+          ],
+          "median_reign_beaten": 7.0,
+          "ci_beaten": [
+            6.9,
+            7.3
+          ]
+        },
+        "share_beaten": 0.766,
+        "per_domain": {
+          "pwc.computer-vision": {
+            "records": 5542,
+            "share_beaten": 0.773,
+            "median_reign": 10.2,
+            "ci": [
+              9.8,
+              10.8
+            ]
+          },
+          "pwc.graph": {
+            "records": 249,
+            "share_beaten": 0.755,
+            "median_reign": 15.0,
+            "ci": [
+              14.7,
+              18.0
+            ]
+          },
+          "pwc.misc": {
+            "records": 1498,
+            "share_beaten": 0.748,
+            "median_reign": 9.2,
+            "ci": [
+              8.6,
+              10.2
+            ]
+          },
+          "pwc.natural-language-processing": {
+            "records": 782,
+            "share_beaten": 0.752,
+            "median_reign": 9.9,
+            "ci": [
+              8.7,
+              11.5
+            ]
+          }
+        }
+      }
+    },
+    "C8_coverage": {
+      "source": "prototype/demos/pwc-studies-v1.json",
+      "json_pointer": "/s2_gap_swarm",
+      "value": {
+        "domain_envelope_counts": {
+          "pwc.misc": 270,
+          "pwc.computer-vision": 1309,
+          "pwc.natural-language-processing": 336,
+          "pwc.graph": 68,
+          "pwc.speech": 17
+        },
+        "swarm_domain": "pwc.computer-vision",
+        "gaps_per_domain": {
+          "pwc.computer-vision": 1309,
+          "pwc.graph": 68,
+          "pwc.misc": 270,
+          "pwc.natural-language-processing": 336,
+          "pwc.speech": 0
+        },
+        "gap_sensitivity_min_shared": {
+          "5": 1309,
+          "10": 1309,
+          "25": 1309,
+          "50": 1264
+        },
+        "gap_scan_seconds": 0.13,
+        "top_gaps": [
+          {
+            "method": "3d-llm",
+            "n_missing": 1235,
+            "missing": [
+              "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+              "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+            ]
+          },
+          {
+            "method": "a-y",
+            "n_missing": 1235,
+            "missing": [
+              "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+              "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+            ]
+          },
+          {
+            "method": "a2j",
+            "n_missing": 1235,
+            "missing": [
+              "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+              "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+            ]
+          },
+          {
+            "method": "abcnet-v2",
+            "n_missing": 1235,
+            "missing": [
+              "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+              "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+            ]
+          },
+          {
+            "method": "aclnet",
+            "n_missing": 1235,
+            "missing": [
+              "pwc.3d-hand-pose-estimation.dexycb/average-mpjpe-mm",
+              "pwc.3d-hand-pose-estimation.dexycb/procrustes-aligned-mpjpe",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-15mm",
+              "pwc.3d-hand-pose-estimation.freihand/pa-f-5mm"
+            ]
+          }
+        ],
+        "swarm_trace": [
+          "t1 → Scout (literature-survey)",
+          "  surveyed 100 artifact(s), 1103 metric column(s)",
+          "t1 DONE",
+          "t2 → Prover (verification)",
+          "  L2 verified 0/100 artifact(s)",
+          "t2 DONE",
+          "t3 → Sage (analysis)",
+          "  detected 1309 research gap(s)",
+          "t3 DONE",
+          "t4 → Maker (composition)",
+          "  proposal: evaluate a2j on ['pwc.2d-human-pose-estimation.ochuman/test-ap', 'pwc.2d-human-pose-estimation.ochuman/validation-ap', 'pwc.2d-object-detection.sardet-100k/box-map']",
+          "t4 DONE",
+          "t5 → Prof-X (human-review)",
+          "  human triage: approve — a2j lacks evaluations on pwc.2d-human-pose-estimation.ochuman/test-ap, pwc.2d-human-pose-estimation.ochuman/validation-ap, pwc.2d-object-detection.sardet-100k/box-map",
+          "t5 DONE"
+        ],
+        "swarm_seconds": 10.13,
+        "proposal": {
+          "kind": "gap-filling-evaluation",
+          "method": "a2j",
+          "missing": [
+            "pwc.2d-human-pose-estimation.ochuman/test-ap",
+            "pwc.2d-human-pose-estimation.ochuman/validation-ap",
+            "pwc.2d-object-detection.sardet-100k/box-map"
+          ],
+          "rationale": "a2j lacks evaluations on pwc.2d-human-pose-estimation.ochuman/test-ap, pwc.2d-human-pose-estimation.ochuman/validation-ap, pwc.2d-object-detection.sardet-100k/box-map"
+        },
+        "human_decision": "approve",
+        "edges_in_graph": 0
+      }
+    },
+    "C8_retrieval": {
+      "source": "prototype/demos/pwc-studies-v1.json",
+      "json_pointer": "/s3_typed_retrieval",
+      "value": {
+        "queries": [
+          {
+            "name": "accuracy gte median then sort desc (pwc.natural-language-inference.rte/accuracy)",
+            "hits": 10,
+            "ms": 2.66,
+            "top3": [
+              {
+                "slug": "turing-nlr-v5-xxl-5-4b-fine-tuned",
+                "matched": {
+                  "pwc.natural-language-inference.rte/accuracy": 94.1
+                }
+              },
+              {
+                "slug": "st-moe-32b-269b-fine-tuned",
+                "matched": {
+                  "pwc.natural-language-inference.rte/accuracy": 93.5
+                }
+              },
+              {
+                "slug": "deberta-1-5b",
+                "matched": {
+                  "pwc.natural-language-inference.rte/accuracy": 93.2
+                }
+              }
+            ]
+          },
+          {
+            "name": "error lte median, direction-aware asc (pwc.neural-architecture-search.cifar-10/top-1-error-rate)",
+            "hits": 5,
+            "ms": 2.07,
+            "top3": [
+              {
+                "slug": "nat-m4",
+                "matched": {
+                  "pwc.neural-architecture-search.cifar-10/top-1-error-rate": 1.6
+                }
+              },
+              {
+                "slug": "nat-m3",
+                "matched": {
+                  "pwc.neural-architecture-search.cifar-10/top-1-error-rate": 1.8
+                }
+              },
+              {
+                "slug": "muxnet-m",
+                "matched": {
+                  "pwc.neural-architecture-search.cifar-10/top-1-error-rate": 2.0
+                }
+              }
+            ]
+          },
+          {
+            "name": "requires code asset",
+            "hits": 10,
+            "ms": 1.92,
+            "top3": [
+              {
+                "slug": "ernie",
+                "matched": {
+                  "pwc.natural-language-inference.rte/accuracy": 68.8
+                }
+              },
+              {
+                "slug": "spanbert",
+                "matched": {
+                  "pwc.natural-language-inference.rte/accuracy": 79.0
+                }
+              },
+              {
+                "slug": "xlnet-single-model",
+                "matched": {
+                  "pwc.natural-language-inference.rte/accuracy": 85.9
+                }
+              }
+            ]
+          },
+          {
+            "name": "verified_only over external corpus (expected 0)",
+            "hits": 0,
+            "ms": 97.04,
+            "top3": []
+          }
+        ]
+      }
+    },
+    "C9_reading": {
+      "source": "prototype/demos/agent-pilot/results.json",
+      "json_pointer": "",
+      "value": {
+        "_meta": {
+          "design": "between-key within-agent: A=prose/20 keys, B=typed tables/20 disjoint keys",
+          "agent": "GLM-5.3 self-administered, no tools; single-model pilot",
+          "caveats": [
+            "possible ceiling effects",
+            "no latency measured",
+            "direction per archive declaration (pa-mpjpe declared higher-better though semantically an error)"
+          ],
+          "conclusion": "ceiling effect: both arms 20/20 on all three questions — no measurable accuracy difference at n≈10 peers per leaderboard. The typed representation's demonstrated value lies at scale and composition (S1–S3 handled 2,000 envelopes: temporal audit, gap discovery, queries), not in single-leaderboard reading comprehension. Harder tasks (100+ rows, cross-document aggregation) are the follow-up; this pilot rules out the trivial-reading advantage."
+        },
+        "A_prose": {
+          "n": 20,
+          "Q1_best_model": 20,
+          "Q2_claim": 20,
+          "Q3_value_exact": 20
+        },
+        "B_typed": {
+          "n": 20,
+          "Q1_best_model": 20,
+          "Q2_claim": 20,
+          "Q3_value_exact": 20
+        }
+      }
+    },
+    "C9_authoring_self_report": {
+      "source": "prototype/demos/envelope-authoring-pilot-v1.json",
+      "json_pointer": "/head_finding",
+      "value": "0/10 abstracts contain an authorable (benchmark, metric, value) performance triple; 2/10 yield descriptive counts as non-performance metrics; 10/10 yield capability/theoretical claims + metadata. The expensive part of envelope authoring (empirical claim extraction) lives in paper tables, not abstracts."
+    },
+    "C9_authoring_papers": {
+      "source": "prototype/demos/envelope-authoring-pilot-v1.json",
+      "json_pointer": "/per_paper",
+      "value": [
+        {
+          "paper": 1,
+          "title": "RAPID: Robot Agentic Programming from Demonstrations",
+          "envelope_valid": true,
+          "aid": "aap:93571f46f6409dc5",
+          "extracted_numbers": [],
+          "blocked": [
+            "无基准/指标/数值三元组（摘要级）"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        },
+        {
+          "paper": 2,
+          "title": "Rolling-WAM: World Action Models with Rolling Imagination",
+          "envelope_valid": true,
+          "aid": "aap:d0db4119bce0dfe9",
+          "extracted_numbers": [],
+          "blocked": [
+            "延迟仅有定性描述"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        },
+        {
+          "paper": 3,
+          "title": "Towards Practical Compression of 3D Gaussian Splatting",
+          "envelope_valid": true,
+          "aid": "aap:af9b5527d50b3eab",
+          "extracted_numbers": [],
+          "blocked": [
+            "压缩率/PSNR 未在摘要"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        },
+        {
+          "paper": 4,
+          "title": "SemMSA: Latent Semantic-Aided Robust Multimodal Sentiment Analysis wit",
+          "envelope_valid": true,
+          "aid": "aap:40fb086533191227",
+          "extracted_numbers": [],
+          "blocked": [
+            "无数据集/指标数值"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        },
+        {
+          "paper": 5,
+          "title": "OmniFabric: Coherent UV Space Texture Synthesis for 3D Garment Reconst",
+          "envelope_valid": true,
+          "aid": "aap:8ba39a29abf367a9",
+          "extracted_numbers": [],
+          "blocked": [
+            "无指标数值"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        },
+        {
+          "paper": 6,
+          "title": "PoEM: Predicting RL Outcomes from Existing Policies",
+          "envelope_valid": true,
+          "aid": "aap:522a14fd518296d2",
+          "extracted_numbers": [],
+          "blocked": [
+            "预测精度数值未给出"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        },
+        {
+          "paper": 7,
+          "title": "BiCC: Bidirectional Connected-Component Loss for Instance-Aware Segmen",
+          "envelope_valid": true,
+          "aid": "aap:1f912332f692d256",
+          "extracted_numbers": [],
+          "blocked": [
+            "Dice/精度数值未给出"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        },
+        {
+          "paper": 8,
+          "title": "TrackEverything: Long Horizon Dense Tracking via De-Duplicating 3D Sce",
+          "envelope_valid": true,
+          "aid": "aap:a5e53220fcc547d4",
+          "extracted_numbers": [],
+          "blocked": [
+            "跟踪指标数值未给出"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        },
+        {
+          "paper": 9,
+          "title": "WanPE: Towards Cinematic Prompt Enhancement for Modern Text-to-Video G",
+          "envelope_valid": true,
+          "aid": "aap:68cefbb948225a5f",
+          "extracted_numbers": [
+            [
+              "model",
+              "params-b",
+              397.0
+            ],
+            [
+              "training",
+              "videos-m",
+              1.05
+            ]
+          ],
+          "blocked": [
+            "参数/训练规模可提取但非性能声明"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        },
+        {
+          "paper": 10,
+          "title": "The Alignment Illusion in Multimodal Large Language Models",
+          "envelope_valid": true,
+          "aid": "aap:e75c175ad71e446c",
+          "extracted_numbers": [
+            [
+              "scope",
+              "models-n",
+              13.0
+            ],
+            [
+              "scope",
+              "params-min-b",
+              0.5
+            ],
+            [
+              "scope",
+              "params-max-b",
+              72.0
+            ]
+          ],
+          "blocked": [
+            "干预效应量未在摘要给出"
+          ],
+          "l1": [
+            [
+              "metric-uncertainty",
+              "pass"
+            ],
+            [
+              "reproducibility-readiness",
+              "skipped"
+            ],
+            [
+              "asset-resolution",
+              "pass"
+            ],
+            [
+              "citation-resolution",
+              "pass"
+            ],
+            [
+              "metric-key-uniqueness",
+              "pass"
+            ]
+          ]
+        }
+      ]
+    },
+    "C9_arbiter_archived": {
+      "source": "prototype/demos/llm-arbiter-results-v1.json",
+      "json_pointer": "",
+      "value": {
+        "_meta": {
+          "model": "GLM-5.3 (agent harness, manual mode)",
+          "protocol": "30 blinded numeric disputes; run2 uses permuted order and unsorted peer lists",
+          "caveat": "n=1 model, 30 cases, arithmetic-only; consistency is expected to be high because rule application is deterministic"
+        },
+        "run1": {
+          "cases": 30,
+          "answered": 30,
+          "invalid_or_missing": 0,
+          "agreement": 1.0,
+          "per_family": {
+            "missing-evidence": 1.0,
+            "l3-sota": 1.0,
+            "l2-mismatch": 1.0
+          },
+          "edge_agreement": 1.0
+        },
+        "run2": {
+          "cases": 30,
+          "answered": 30,
+          "invalid_or_missing": 0,
+          "agreement": 1.0,
+          "per_family": {
+            "l2-mismatch": 1.0,
+            "l3-sota": 1.0,
+            "missing-evidence": 1.0
+          },
+          "edge_agreement": 1.0
+        },
+        "run_consistency": 1.0
+      }
+    },
+    "C10_attestation": {
+      "source": "prototype/demos/attestation-sim-v1.json",
+      "json_pointer": "/arms",
+      "value": {
+        "sybil_farm": {
+          "question": "一个 principal 的 agent 农场能把成果信誉刷多高？",
+          "finding": "principal 去重后无论部署 2/10/50 个 agent，单 principal 对单成果恒只贡献一次签认（分值恒 0.5556），而朴素按 agent 计数在 k=50 时给 0.9310；刷分必须伪造不同的人类身份",
+          "rows": [
+            {
+              "agents_deployed": 2,
+              "n_principals": 1,
+              "score_dedup_ledger": 0.5556,
+              "score_naive_per_agent_counting": 0.6
+            },
+            {
+              "agents_deployed": 10,
+              "n_principals": 1,
+              "score_dedup_ledger": 0.5556,
+              "score_naive_per_agent_counting": 0.7778
+            },
+            {
+              "agents_deployed": 50,
+              "n_principals": 1,
+              "score_dedup_ledger": 0.5556,
+              "score_naive_per_agent_counting": 0.931
+            }
+          ]
+        },
+        "ring": {
+          "question": "环形互刷能刷到多高？查询能否把它与诚实星型区分开？",
+          "finding": "k=10 的环能把成员成果均分推到 0.8071（k=2 仅 0.5556；环内签认回写使分数随环增长复合上升）——合谋防不住，这是君子协议边界；但可见性查询在每个环规模下都恰好检出 1 个 k 人簇、诚实星型 0 误报：互刷必留案底",
+          "rows": [
+            {
+              "ring_size": 2,
+              "artifact_scores": [
+                0.5556,
+                0.5556
+              ],
+              "mean_artifact_score": 0.5556,
+              "clusters_detected": 1,
+              "largest_cluster_size": 2
+            },
+            {
+              "ring_size": 3,
+              "artifact_scores": [
+                0.6,
+                0.6078,
+                0.6154
+              ],
+              "mean_artifact_score": 0.6077,
+              "clusters_detected": 1,
+              "largest_cluster_size": 3
+            },
+            {
+              "ring_size": 5,
+              "artifact_scores": [
+                0.6667,
+                0.6825,
+                0.6939,
+                0.7021,
+                0.7083
+              ],
+              "mean_artifact_score": 0.6907,
+              "clusters_detected": 1,
+              "largest_cluster_size": 5
+            },
+            {
+              "ring_size": 10,
+              "artifact_scores": [
+                0.7647,
+                0.7849,
+                0.7973,
+                0.8056,
+                0.8114,
+                0.8159,
+                0.8193,
+                0.822,
+                0.8242,
+                0.8261
+              ],
+              "mean_artifact_score": 0.8071,
+              "clusters_detected": 1,
+              "largest_cluster_size": 10
+            }
+          ],
+          "honest_control": {
+            "clusters_detected": 0
+          }
+        },
+        "weighting": {
+          "question": "高信誉 follower 的确认是否更值钱？信誉要多久才能刷出来？",
+          "finding": "签认时加权单调放大资深者的贡献：单次确认把成果从先验推到 0.5556（新 follower）至 0.5985（100 次正历史的 follower）；follower 权重要到 0.9 需 34 次连续正事件——信誉只能慢慢挣",
+          "rows": [
+            {
+              "prior_successes": 0,
+              "follower_reputation_at_signing": 0.5,
+              "artifact_score_after_one_confirmation": 0.5556
+            },
+            {
+              "prior_successes": 10,
+              "follower_reputation_at_signing": 0.8571,
+              "artifact_score_after_one_confirmation": 0.5882
+            },
+            {
+              "prior_successes": 30,
+              "follower_reputation_at_signing": 0.9412,
+              "artifact_score_after_one_confirmation": 0.5952
+            },
+            {
+              "prior_successes": 100,
+              "follower_reputation_at_signing": 0.9808,
+              "artifact_score_after_one_confirmation": 0.5985
+            }
+          ],
+          "farming_cost": [
+            {
+              "weight_threshold": 0.6,
+              "successes_needed": 1
+            },
+            {
+              "weight_threshold": 0.7,
+              "successes_needed": 3
+            },
+            {
+              "weight_threshold": 0.9,
+              "successes_needed": 16
+            }
+          ]
+        },
+        "negative_events": {
+          "question": "负事件是否对称入账（contradicted 会让分数下降）？",
+          "finding": "3 次 confirmed 后 1 次 contradicted 使 0.6364 → 0.5833；只有正事件的账本必然通胀",
+          "rows": [
+            {
+              "confirmed": 3,
+              "contradicted": 1,
+              "score_before": 0.6364,
+              "score_after": 0.5833
+            }
+          ]
+        }
+      }
+    }
+  },
+  "recomputed": {
+    "threshold_0_9": {
+      "prior": "Beta(2,2)",
+      "event_weight": 1,
+      "assumptions": "Only positive follower activity events; no negatives or decay; follower score, not artifact score.",
+      "formula": "(2+n)/(4+n) >= 9/10 iff n >= 16",
+      "minimum_successes": 16,
+      "archived_numeric_successes": 16,
+      "historical_finding_says": 34,
+      "ledger_observations": [
+        {
+          "successes": 0,
+          "formula_score": "1/2",
+          "public_ledger_score": 0.5
+        },
+        {
+          "successes": 1,
+          "formula_score": "3/5",
+          "public_ledger_score": 0.6
+        },
+        {
+          "successes": 3,
+          "formula_score": "5/7",
+          "public_ledger_score": 0.7142857142857143
+        },
+        {
+          "successes": 15,
+          "formula_score": "17/19",
+          "public_ledger_score": 0.8947368421052632
+        },
+        {
+          "successes": 16,
+          "formula_score": "9/10",
+          "public_ledger_score": 0.9
+        },
+        {
+          "successes": 34,
+          "formula_score": "18/19",
+          "public_ledger_score": 0.9473684210526315
+        }
+      ]
+    },
+    "arbiter_scores": {
+      "run1": {
+        "cases": 30,
+        "answered": 30,
+        "invalid_or_missing": 0,
+        "agreement": 1.0,
+        "per_family": {
+          "missing-evidence": 1.0,
+          "l3-sota": 1.0,
+          "l2-mismatch": 1.0
+        },
+        "edge_agreement": 1.0
+      },
+      "run2": {
+        "cases": 30,
+        "answered": 30,
+        "invalid_or_missing": 0,
+        "agreement": 1.0,
+        "per_family": {
+          "l2-mismatch": 1.0,
+          "l3-sota": 1.0,
+          "missing-evidence": 1.0
+        },
+        "edge_agreement": 1.0
+      },
+      "run_consistency": 1.0
+    },
+    "arbiter_family_counts": {
+      "l2-mismatch": 10,
+      "l3-sota": 10,
+      "missing-evidence": 10
+    },
+    "arbiter_edge_family_counts": {
+      "l2-mismatch": 5,
+      "l3-sota": 5
+    },
+    "temporal_histogram_sum": 6182,
+    "temporal_share_beaten_unrounded": 0.7659521744517408
+  }
+}

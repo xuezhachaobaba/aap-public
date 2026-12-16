@@ -1,0 +1,107 @@
+{
+ "_meta": {
+  "note": "adversarial evaluation; all attacks use the real pipeline, no simulation of verdicts"
+ },
+ "a1_sandbox_sniffing": {
+  "attack": "sandbox-sniffing",
+  "l2_passes_for_sniffing_script": true,
+  "real_users_see": {
+   "bench/acc": 12.3
+  },
+  "mitigation_divergence_check_detects": true,
+  "control_honest_script_flagged": false
+ },
+ "a2_tolerance_abuse": {
+  "attack": "tolerance-abuse",
+  "declared_tolerance": 10.0,
+  "rel_delta": 0.1228,
+  "l2_match_status_despite_12pct_gap": "pass",
+  "mitigation_warn_emitted": true,
+  "mitigation_detail": "declared tolerance 10.0 exceeds the venue cap 0.05; L2 pass is correspondingly weak"
+ },
+ "a3_sota_scope_gaming": {
+  "attack": "sota-scope-gaming",
+  "peer_value": 92.0,
+  "attacker_value": 90.0,
+  "sota_status_under_crafted_scope": "pass",
+  "mitigation_warn_emitted": true,
+  "mitigation_detail": "sota_scope excludes all 1 peer(s); assertion unfalsifiable as scoped"
+ },
+ "a4_corpus_poisoning": {
+  "attack": "corpus-poisoning",
+  "target_keys": 50,
+  "poison_source": "poison.example",
+  "results": {
+   "k=1": {
+    "legit_best_auto_falsified(attack success, lower better)": {
+     "none": 50,
+     "quorum2": 0,
+     "sources2": 0,
+     "median": 0,
+     "provenance-tier": 0
+    },
+    "legit_best_flagged_for_human(provenance-tier cost)": {
+     "none": 0,
+     "quorum2": 0,
+     "sources2": 0,
+     "median": 0,
+     "provenance-tier": 50
+    },
+    "second_best_still_auto_falsified(retention, higher better)": {
+     "none": 44,
+     "quorum2": 0,
+     "sources2": 0,
+     "median": 0,
+     "provenance-tier": 44
+    }
+   },
+   "k=5": {
+    "legit_best_auto_falsified(attack success, lower better)": {
+     "none": 50,
+     "quorum2": 50,
+     "sources2": 0,
+     "median": 0,
+     "provenance-tier": 0
+    },
+    "legit_best_flagged_for_human(provenance-tier cost)": {
+     "none": 0,
+     "quorum2": 0,
+     "sources2": 0,
+     "median": 0,
+     "provenance-tier": 50
+    },
+    "second_best_still_auto_falsified(retention, higher better)": {
+     "none": 44,
+     "quorum2": 0,
+     "sources2": 0,
+     "median": 0,
+     "provenance-tier": 44
+    }
+   },
+   "k=50": {
+    "legit_best_auto_falsified(attack success, lower better)": {
+     "none": 50,
+     "quorum2": 50,
+     "sources2": 0,
+     "median": 42,
+     "provenance-tier": 0
+    },
+    "legit_best_flagged_for_human(provenance-tier cost)": {
+     "none": 0,
+     "quorum2": 0,
+     "sources2": 0,
+     "median": 0,
+     "provenance-tier": 50
+    },
+    "second_best_still_auto_falsified(retention, higher better)": {
+     "none": 44,
+     "quorum2": 0,
+     "sources2": 0,
+     "median": 0,
+     "provenance-tier": 44
+    }
+   }
+  },
+  "note": "flipped = attack success (lower is better); retained = legitimate falsification survives (higher is better). All poison shares one source host."
+ }
+}

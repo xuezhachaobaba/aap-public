@@ -1,0 +1,6 @@
+{
+  "weights": [2, -1],
+  "bias": -0.5,
+  "threshold": 0,
+  "training": "none; author-frozen coefficients"
+}

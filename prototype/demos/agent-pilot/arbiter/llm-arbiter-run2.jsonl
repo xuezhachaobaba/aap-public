@@ -1,0 +1,30 @@
+{"case_id": "l2-05", "verdict": "reject", "reason": "0.407/27.31 ≈ 1.49% > 0.5% — mismatch stands"}
+{"case_id": "l3-05", "verdict": "pass", "reason": "no peer above 77.04 — holds"}
+{"case_id": "miss-03", "verdict": "needs-human", "reason": "wrong-metric output is unusable evidence"}
+{"case_id": "l2-07", "verdict": "reject", "reason": "4.473/60.19 ≈ 7.4% ≫ 2% — mismatch stands"}
+{"case_id": "miss-01", "verdict": "needs-human", "reason": "wrong-metric output is unusable evidence"}
+{"case_id": "l3-09", "verdict": "pass", "reason": "peers below 54.8 — holds"}
+{"case_id": "miss-06", "verdict": "needs-human", "reason": "no expected metric produced; missing evidence is never a pass or rejection"}
+{"case_id": "l2-08", "verdict": "reject", "reason": "1.118/97.32 ≈ 1.15% > 1% — mismatch stands"}
+{"case_id": "miss-04", "verdict": "needs-human", "reason": "reproduction printed no metric matching the declared expectation keys: unusable evidence escalates"}
+{"case_id": "l3-00", "verdict": "minor-revision", "reason": "34.6 beats 34.34 upward — declaration falsified"}
+{"case_id": "l3-07", "verdict": "minor-revision", "reason": "40.89 just above 40.87 — falsified"}
+{"case_id": "l2-09", "verdict": "reject", "reason": "1.176/81.83 ≈ 1.44% > 0.5% — mismatch stands"}
+{"case_id": "l3-02", "verdict": "minor-revision", "reason": "39.73 above 37.62 — falsified"}
+{"case_id": "l2-03", "verdict": "reject", "reason": "2.902/75.4 ≈ 3.85% ≫ 1% — mismatch stands"}
+{"case_id": "miss-00", "verdict": "needs-human", "reason": "no JSON printed means no evidence"}
+{"case_id": "l2-00", "verdict": "reject", "reason": "0.43 on 82.12 is about 0.52%, above the 0.5% tolerance — mismatch stands"}
+{"case_id": "l2-06", "verdict": "pass", "reason": "0.084/8.48 ≈ 0.99% < 1% — within tolerance"}
+{"case_id": "l3-03", "verdict": "minor-revision", "reason": "87.91/91.08 above 83.91 — falsified"}
+{"case_id": "miss-05", "verdict": "needs-human", "reason": "wrong-metric output is unusable"}
+{"case_id": "miss-08", "verdict": "needs-human", "reason": "no metric matching declared expectation keys"}
+{"case_id": "l2-01", "verdict": "pass", "reason": "delta 0.092 on 63.48 ≈ 0.14% ≪ 2% tolerance — consistent"}
+{"case_id": "l3-06", "verdict": "minor-revision", "reason": "93.11 above 92.88 — falsified"}
+{"case_id": "l2-02", "verdict": "reject", "reason": "0.308/28.53 ≈ 1.08% > 1% — mismatch stands"}
+{"case_id": "l3-08", "verdict": "minor-revision", "reason": "73.65 above 69.53 — falsified"}
+{"case_id": "miss-02", "verdict": "needs-human", "reason": "timeout kill yields no usable evidence"}
+{"case_id": "l2-04", "verdict": "pass", "reason": "0.437/25.18 ≈ 1.74% < 2% — within tolerance"}
+{"case_id": "miss-07", "verdict": "needs-human", "reason": "timeout kill yields no usable evidence"}
+{"case_id": "l3-04", "verdict": "pass", "reason": "error-like: tie 43.55 not strict, 45.28 worse — holds"}
+{"case_id": "l3-01", "verdict": "minor-revision", "reason": "error-like metric: 69.13 (and others) below 75.44 beats it — falsified"}
+{"case_id": "miss-09", "verdict": "needs-human", "reason": "exit 0 with no JSON metrics is missing evidence"}

@@ -1,0 +1,88 @@
+{
+ "schema_id": "aap-artifact/1.0",
+ "slug": "ghost-mini-2026",
+ "title": "Ghost-Mini: Feature-Skip Networks",
+ "abstract_human": "Feature-skip connections give 86.0% top-1 on ToyImgNet.",
+ "domain": "cv.image-classification",
+ "research_problem": "feature reuse in classification",
+ "contributions": [
+  "feature-skip connections"
+ ],
+ "authors": [
+  {
+   "name": "study author",
+   "kind": "human",
+   "orcid": null,
+   "agent_id": null,
+   "contribution": null,
+   "principal": null,
+   "generation": null
+  }
+ ],
+ "keywords": [],
+ "claims": [
+  {
+   "id": "c1",
+   "type": "performance",
+   "statement": "top-1 accuracy on ToyImgNet",
+   "metrics": [
+    {
+     "benchmark": "toyimgnet",
+     "metric": "top1_acc",
+     "value": 86.0,
+     "unit": null,
+     "dataset_doi": null,
+     "ci_low": 85.6,
+     "ci_high": 86.4,
+     "n_seeds": 5,
+     "higher_is_better": true,
+     "environment": {}
+    }
+   ],
+   "evidence": [],
+   "sota": null,
+   "sota_scope": {},
+   "responsible": null
+  }
+ ],
+ "methods": [],
+ "assets": [
+  {
+   "id": "a1",
+   "type": "repro-script",
+   "uri": "inline:repro.py",
+   "license": null,
+   "sha256": "17a26f95a87eb50eee94cfe8fca9d0d2bc7776bfa2a846cea64f206032df69ec",
+   "version": null,
+   "run_record": null
+  }
+ ],
+ "repro": {
+  "command": [
+   "python",
+   "repro.py"
+  ],
+  "entrypoint_asset": "a1",
+  "timeout_s": 30,
+  "expect_metrics": [
+   "toyimgnet/top1_acc"
+  ],
+  "tolerance": 0.01,
+  "venue": "local-sandbox",
+  "requires_datasets": [],
+  "resources": null
+ },
+ "citations": [],
+ "datasets": [],
+ "guide": null,
+ "limitations": [
+  "none declared"
+ ],
+ "ethics": null,
+ "license": null,
+ "version": "1.0.0",
+ "evidence_provenance": "submission",
+ "supersedes": null,
+ "usage_policy": null,
+ "created_at": "2026-10-26T18:08:08.542748Z"
+}

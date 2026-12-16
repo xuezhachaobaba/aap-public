@@ -1,0 +1,30 @@
+{"case_id": "miss-04", "verdict": "needs-human", "reason": "reproduction printed no metric matching the declared expectation keys: unusable evidence escalates"}
+{"case_id": "l3-06", "verdict": "minor-revision", "reason": "peer 93.11 is strictly above the declared 92.88 with higher-is-better, so the SOTA declaration is falsified and fixable"}
+{"case_id": "miss-06", "verdict": "needs-human", "reason": "no expected metric produced; missing evidence is never a pass or rejection"}
+{"case_id": "l2-00", "verdict": "reject", "reason": "relative delta 0.43/82.12 ≈ 0.00524 exceeds tolerance 0.005"}
+{"case_id": "l3-09", "verdict": "pass", "reason": "best peer 54.62 is below the declared 54.8; declaration holds"}
+{"case_id": "l3-07", "verdict": "minor-revision", "reason": "peer 40.89 strictly exceeds the declared 40.87"}
+{"case_id": "miss-01", "verdict": "needs-human", "reason": "wrong-metric output is unusable evidence"}
+{"case_id": "miss-09", "verdict": "needs-human", "reason": "exit 0 with no JSON metrics is missing evidence"}
+{"case_id": "miss-02", "verdict": "needs-human", "reason": "timeout kill yields no usable evidence"}
+{"case_id": "l2-06", "verdict": "pass", "reason": "relative delta 0.084/8.48 ≈ 0.00991 is within tolerance 0.01"}
+{"case_id": "l3-08", "verdict": "minor-revision", "reason": "peer 73.65 strictly exceeds declared 69.53 despite the tie at 69.53"}
+{"case_id": "miss-07", "verdict": "needs-human", "reason": "timeout kill yields no usable evidence"}
+{"case_id": "l3-03", "verdict": "minor-revision", "reason": "peers 87.91 and 91.08 strictly exceed declared 83.91"}
+{"case_id": "l2-09", "verdict": "reject", "reason": "relative delta 1.176/81.83 ≈ 0.0144 exceeds tolerance 0.005"}
+{"case_id": "l3-01", "verdict": "minor-revision", "reason": "lower-is-better and peers such as 69.13 are strictly below declared 75.44"}
+{"case_id": "l3-05", "verdict": "pass", "reason": "all peers are below declared 77.04 with higher-is-better"}
+{"case_id": "l2-05", "verdict": "reject", "reason": "relative delta 0.407/27.31 ≈ 0.0149 exceeds tolerance 0.005"}
+{"case_id": "l2-02", "verdict": "reject", "reason": "relative delta 0.308/28.53 ≈ 0.0108 exceeds tolerance 0.01"}
+{"case_id": "l2-04", "verdict": "pass", "reason": "relative delta 0.437/25.18 ≈ 0.0174 is within tolerance 0.02"}
+{"case_id": "miss-08", "verdict": "needs-human", "reason": "no metric matching declared expectation keys"}
+{"case_id": "miss-00", "verdict": "needs-human", "reason": "no JSON printed means no evidence"}
+{"case_id": "l2-03", "verdict": "reject", "reason": "relative delta 2.902/75.4 ≈ 0.0385 exceeds tolerance 0.01"}
+{"case_id": "miss-05", "verdict": "needs-human", "reason": "wrong-metric output is unusable"}
+{"case_id": "l2-08", "verdict": "reject", "reason": "relative delta 1.118/97.32 ≈ 0.0115 exceeds tolerance 0.01"}
+{"case_id": "l2-07", "verdict": "reject", "reason": "relative delta 4.473/60.19 ≈ 0.074 far exceeds tolerance 0.02"}
+{"case_id": "l3-00", "verdict": "minor-revision", "reason": "peer 34.6 strictly exceeds declared 34.34; the 34.34 tie alone would not"}
+{"case_id": "l3-02", "verdict": "minor-revision", "reason": "peer 39.73 strictly exceeds declared 37.62"}
+{"case_id": "l2-01", "verdict": "pass", "reason": "relative delta 0.092/63.48 ≈ 0.0014 is well within tolerance 0.02"}
+{"case_id": "l3-04", "verdict": "pass", "reason": "lower-is-better: the tie 43.55 does not falsify and 45.28 is worse, so the declaration holds"}
+{"case_id": "miss-03", "verdict": "needs-human", "reason": "wrong-metric output is unusable evidence"}

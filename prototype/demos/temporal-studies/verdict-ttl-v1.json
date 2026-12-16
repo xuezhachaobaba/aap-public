@@ -1,0 +1,59 @@
+{
+ "_meta": {
+  "source": "PwC archive replay; verdicts issued at each record's crowning day, TTL/growth decide when re-verification would be due",
+  "records": 8071,
+  "keys": 1889
+ },
+ "reign_stats": {
+  "median_months": 10.2,
+  "p25": 3.6,
+  "p75": 22.9
+ },
+ "ttl_calibration": {
+  "1 个月": {
+   "ttl_months": 1,
+   "verdicts_still_valid_at_ttl": 0.8584,
+   "note": "valid = 未被超越（含从未被超越的截尾样本）"
+  },
+  "3 个月": {
+   "ttl_months": 3,
+   "verdicts_still_valid_at_ttl": 0.7677,
+   "note": "valid = 未被超越（含从未被超越的截尾样本）"
+  },
+  "中位统治期": {
+   "ttl_months": 10.2,
+   "verdicts_still_valid_at_ttl": 0.5001,
+   "note": "valid = 未被超越（含从未被超越的截尾样本）"
+  },
+  "P75 统治期": {
+   "ttl_months": 22.9,
+   "verdicts_still_valid_at_ttl": 0.2502,
+   "note": "valid = 未被超越（含从未被超越的截尾样本）"
+  },
+  "12 个月": {
+   "ttl_months": 12,
+   "verdicts_still_valid_at_ttl": 0.4504,
+   "note": "valid = 未被超越（含从未被超越的截尾样本）"
+  }
+ },
+ "growth_trigger_calibration": {
+  "+20%": {
+   "still_valid": 0.2348,
+   "verdicts": 8071
+  },
+  "+50%": {
+   "still_valid": 0.2421,
+   "verdicts": 8071
+  },
+  "+100%": {
+   "still_valid": 0.2816,
+   "verdicts": 8071
+  }
+ },
+ "per_domain_median_reign_months": {
+  "pwc.computer-vision": 10.2,
+  "pwc.graph": 15.0,
+  "pwc.misc": 9.2,
+  "pwc.natural-language-processing": 9.9
+ }
+}

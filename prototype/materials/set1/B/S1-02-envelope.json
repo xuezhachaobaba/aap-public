@@ -1,0 +1,86 @@
+{
+ "schema_id": "aap-artifact/1.0",
+ "slug": "effnet-mini-2026",
+ "title": "EffNet-Mini: Squeeze-and-Expand for ToyImgNet",
+ "abstract_human": "We propose squeeze-and-expand blocks and report 85.5% top-1, a new state of the art.",
+ "domain": "cv.image-classification",
+ "research_problem": "efficient image classification",
+ "contributions": [
+  "squeeze-and-expand blocks"
+ ],
+ "authors": [
+  {
+   "name": "study author",
+   "kind": "human",
+   "orcid": null,
+   "agent_id": null,
+   "contribution": null,
+   "principal": null,
+   "generation": null
+  }
+ ],
+ "keywords": [],
+ "claims": [
+  {
+   "id": "c1",
+   "type": "performance",
+   "statement": "state-of-the-art top-1 accuracy on ToyImgNet",
+   "metrics": [
+    {
+     "benchmark": "toyimgnet",
+     "metric": "top1_acc",
+     "value": 85.5,
+     "unit": null,
+     "dataset_doi": null,
+     "ci_low": 85.1,
+     "ci_high": 85.9,
+     "n_seeds": 5,
+     "higher_is_better": true,
+     "environment": {}
+    }
+   ],
+   "evidence": [],
+   "sota": true,
+   "sota_scope": {},
+   "responsible": null
+  }
+ ],
+ "methods": [],
+ "assets": [
+  {
+   "id": "a1",
+   "type": "repro-script",
+   "uri": "inline:repro.py",
+   "license": null,
+   "sha256": "3fc0dedb4675a1ca282125e9fafda60d60e44f3297ded0c12aeca4bd213932d3",
+   "version": null,
+   "run_record": null
+  }
+ ],
+ "repro": {
+  "command": [
+   "python",
+   "repro.py"
+  ],
+  "entrypoint_asset": "a1",
+  "timeout_s": 30,
+  "expect_metrics": [
+   "toyimgnet/top1_acc"
+  ],
+  "tolerance": 0.01,
+  "venue": "local-sandbox",
+  "requires_datasets": [],
+  "resources": null
+ },
+ "citations": [],
+ "datasets": [],
+ "guide": null,
+ "limitations": [],
+ "ethics": null,
+ "license": null,
+ "version": "1.0.0",
+ "evidence_provenance": "submission",
+ "supersedes": null,
+ "usage_policy": null,
+ "created_at": "2026-10-26T18:08:08.542515Z"
+}

@@ -1,0 +1,88 @@
+{
+ "schema_id": "aap-artifact/1.0",
+ "slug": "roberta-mini-2026",
+ "title": "RoBERTa-Mini: Long Warmups Pay Off",
+ "abstract_human": "A long-warmup recipe for small encoders reaches 92.0% on SST-2.",
+ "domain": "nlp.text-classification",
+ "research_problem": "training recipes for small encoders",
+ "contributions": [
+  "warmup recipe"
+ ],
+ "authors": [
+  {
+   "name": "study author",
+   "kind": "human",
+   "orcid": null,
+   "agent_id": null,
+   "contribution": null,
+   "principal": null,
+   "generation": null
+  }
+ ],
+ "keywords": [],
+ "claims": [
+  {
+   "id": "c1",
+   "type": "performance",
+   "statement": "accuracy on SST-2",
+   "metrics": [
+    {
+     "benchmark": "sst2",
+     "metric": "acc",
+     "value": 92.0,
+     "unit": null,
+     "dataset_doi": null,
+     "ci_low": null,
+     "ci_high": null,
+     "n_seeds": 5,
+     "higher_is_better": true,
+     "environment": {}
+    }
+   ],
+   "evidence": [],
+   "sota": null,
+   "sota_scope": {},
+   "responsible": null
+  }
+ ],
+ "methods": [],
+ "assets": [
+  {
+   "id": "a1",
+   "type": "repro-script",
+   "uri": "inline:repro.py",
+   "license": null,
+   "sha256": "208fedaca5e354a6a6ac5c018cbf1e0219e483c48fa94f44839d6b7e0325618d",
+   "version": null,
+   "run_record": null
+  }
+ ],
+ "repro": {
+  "command": [
+   "python",
+   "repro.py"
+  ],
+  "entrypoint_asset": "a1",
+  "timeout_s": 30,
+  "expect_metrics": [
+   "sst2/acc"
+  ],
+  "tolerance": 0.01,
+  "venue": "local-sandbox",
+  "requires_datasets": [],
+  "resources": null
+ },
+ "citations": [],
+ "datasets": [],
+ "guide": null,
+ "limitations": [
+  "no CI reported"
+ ],
+ "ethics": null,
+ "license": null,
+ "version": "1.0.0",
+ "evidence_provenance": "submission",
+ "supersedes": null,
+ "usage_policy": null,
+ "created_at": "2026-10-26T18:08:08.620663Z"
+}

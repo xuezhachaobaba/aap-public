@@ -1,0 +1,88 @@
+{
+ "schema_id": "aap-artifact/1.0",
+ "slug": "ghostbert-mini-2026",
+ "title": "GhostBERT-Mini: Layer- Recycling Encoders",
+ "abstract_human": "Recycling encoder layers yields 92.5% on SST-2.",
+ "domain": "nlp.text-classification",
+ "research_problem": "layer recycling",
+ "contributions": [
+  "layer recycling"
+ ],
+ "authors": [
+  {
+   "name": "study author",
+   "kind": "human",
+   "orcid": null,
+   "agent_id": null,
+   "contribution": null,
+   "principal": null,
+   "generation": null
+  }
+ ],
+ "keywords": [],
+ "claims": [
+  {
+   "id": "c1",
+   "type": "performance",
+   "statement": "accuracy on SST-2",
+   "metrics": [
+    {
+     "benchmark": "sst2",
+     "metric": "acc",
+     "value": 92.5,
+     "unit": null,
+     "dataset_doi": null,
+     "ci_low": 92.2,
+     "ci_high": 92.8,
+     "n_seeds": 5,
+     "higher_is_better": true,
+     "environment": {}
+    }
+   ],
+   "evidence": [],
+   "sota": null,
+   "sota_scope": {},
+   "responsible": null
+  }
+ ],
+ "methods": [],
+ "assets": [
+  {
+   "id": "a1",
+   "type": "repro-script",
+   "uri": "inline:repro.py",
+   "license": null,
+   "sha256": "549641251e8d8eeb4d1cc2d2105e67bcd0cd6bc3ea8e93579e8c7dc08dd83138",
+   "version": null,
+   "run_record": null
+  }
+ ],
+ "repro": {
+  "command": [
+   "python",
+   "repro.py"
+  ],
+  "entrypoint_asset": "a1",
+  "timeout_s": 30,
+  "expect_metrics": [
+   "sst2/acc"
+  ],
+  "tolerance": 0.01,
+  "venue": "local-sandbox",
+  "requires_datasets": [],
+  "resources": null
+ },
+ "citations": [],
+ "datasets": [],
+ "guide": null,
+ "limitations": [
+  "none declared"
+ ],
+ "ethics": null,
+ "license": null,
+ "version": "1.0.0",
+ "evidence_provenance": "submission",
+ "supersedes": null,
+ "usage_policy": null,
+ "created_at": "2026-10-26T18:08:08.620071Z"
+}

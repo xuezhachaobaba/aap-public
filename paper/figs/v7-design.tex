@@ -1,0 +1,67 @@
+% v7 design figures: one geometry and one semantic text map for both languages.
+% Main documents set \ifaapzh. No experimental data are encoded here.
+\newcommand{\vtext}[2]{\ifaapzh #1\else #2\fi}
+\tikzset{vbox/.style={draw=blue!45!black,rounded corners=2pt,fill=blue!4,align=center,font=\small,inner sep=6pt},varrow/.style={-{Stealth[length=5pt]},thick,draw=blue!50!black},vlabel/.style={font=\footnotesize,align=center,fill=white,inner sep=2pt},vboundary/.style={draw=gray!70,dashed,rounded corners=3pt,thick}}
+\newcommand{\AAPInteraction}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,3.5,7,10.5,14}{\draw[gray!45,dashed] (\x,-0.3)--(\x,-16.4);}
+\node[vbox,text width=2.3cm] at (0,0.25) {\vtext{林研究员}{Researcher Lin}};
+\node[vbox,text width=2.3cm] at (3.5,0.25) {\vtext{个人 Agent A}{Personal Agent A}};
+\node[vbox,text width=2.3cm] at (7,0.25) {\vtext{单平台 P}{Single platform P}};
+\node[vbox,text width=2.3cm] at (10.5,0.25) {\vtext{个人 Agent B}{Personal Agent B}};
+\node[vbox,text width=2.3cm] at (14,0.25) {\vtext{陈研究员}{Researcher Chen}};
+\draw[varrow] (0,-1.1)--node[vlabel,above,text width=3.25cm]{\vtext{P1 自有材料；授权转换}{P1 Own materials; allow conversion}}(3.5,-1.1);
+\draw[varrow] (3.5,-2.1)--node[vlabel,above,text width=3.25cm]{\vtext{P1 草稿、来源与缺口}{P1 Draft, sources and gaps}}(0,-2.1);
+\draw[varrow] (0,-3.1)--node[vlabel,above,text width=3.25cm]{\vtext{P2 补充并确认发布}{P2 Complete; confirm publication}}(3.5,-3.1);
+\draw[varrow] (3.5,-4.1)--node[vlabel,above,text width=3.25cm]{\vtext{P2 注册确认版本}{P2 Register confirmed version}}(7,-4.1);
+\draw[varrow] (10.5,-5.1)--node[vlabel,above,text width=3.25cm]{\vtext{P3 陈指定的兴趣查询}{P3 Chen's explicit interest query}}(7,-5.1);
+\draw[varrow] (7,-6.1)--node[vlabel,above,text width=3.25cm]{\vtext{P3 声明、报告值与条件}{P3 Claims, reported values, conditions}}(10.5,-6.1);
+\draw[varrow] (10.5,-7.1)--node[vlabel,above,text width=3.25cm]{\vtext{P3 推荐理由与来源}{P3 Recommendation and sources}}(14,-7.1);
+\draw[varrow] (14,-8.1)--node[vlabel,above,text width=3.25cm]{\vtext{P4 拒绝／关注；不执行}{P4 Decline / follow; no execution}}(10.5,-8.1);
+\draw[varrow] (10.5,-9.1)--node[vlabel,above,text width=3.25cm]{\vtext{P5 全契约计划与限制}{P5 Whole-contract plan and limits}}(14,-9.1);
+\draw[varrow] (14,-10.1)--node[vlabel,above,text width=3.25cm]{\vtext{P5 明确授权本次执行}{P5 Authorize this execution}}(10.5,-10.1);
+\node[vbox,fill=orange!8,text width=6.3cm] at (8.75,-11.05) {\vtext{P6 重检授权、访问与容量；满足前置才执行}{P6 Recheck permission, access and capacity; execute only if enabled}};
+\draw[varrow] (10.5,-12.8)--node[vlabel,above,text width=3.25cm]{\vtext{P7 私有报告、证据与限制}{P7 Private report, evidence, limits}}(14,-12.8);
+\draw[varrow] (14,-13.8)--node[vlabel,above,text width=3.25cm]{\vtext{P8 另行决定公开及签认}{P8 Separate disclosure and attestation}}(10.5,-13.8);
+\draw[varrow] (10.5,-14.8)--node[vlabel,above,text width=3.25cm]{\vtext{P8 获准快照；合格签认}{P8 Permitted snapshot; eligible attestation}}(7,-14.8);
+\draw[varrow,dashed] (7,-15.8)--node[vlabel,above,text width=3.25cm]{\vtext{P9 精确版本与复核锚点}{P9 Exact version and recheck anchors}}(10.5,-15.8);
+\end{tikzpicture}}
+\newcommand{\AAPBoundaries}{%
+\begin{tikzpicture}[x=1cm,y=1cm,vbox/.append style={font=\footnotesize}]
+\draw[vboundary] (0,0) rectangle (4.3,7.4);
+\draw[vboundary] (5,0) rectangle (9.3,7.4);
+\draw[vboundary] (10,0) rectangle (14.3,7.4);
+\node[font=\small\bfseries,align=center,text width=4cm] at (2.15,6.95){\vtext{林与 A：作者侧}{Lin and A: producer side}};
+\node[font=\small\bfseries,align=center,text width=4cm] at (7.15,6.95){\vtext{P：受控共享面}{P: controlled shared view}};
+\node[font=\small\bfseries,align=center,text width=4cm] at (12.15,6.95){\vtext{陈与 B：主人私有域}{Chen and B: owner's private area}};
+\node[vbox,text width=3.45cm,minimum height=1.1cm] (a1) at (2.15,5.6){\vtext{自有材料、结构化草稿\\来源、缺口与补充}{Own materials; structured draft\\Sources, gaps, completion}};
+\node[vbox,text width=3.45cm,minimum height=1.1cm] (a2) at (2.15,3.5){\vtext{作者确认的精确版本\\论文可作可选阅读视图}{Exact version confirmed by author\\Optional human-readable paper}};
+\node[vbox,fill=orange!8,text width=3.45cm,minimum height=1.1cm] (a3) at (2.15,1.4){\vtext{受限资源与访问 grant\\身份关联为受控声明}{Restricted resources; access grant\\Identity relation is declared}};
+\node[vbox,text width=3.45cm,minimum height=1.1cm] (p1) at (7.15,5.6){\vtext{正式成果与可读声明\\AID、URN、查询与版本链}{Published artifact and claims\\AID, URN, query, version chain}};
+\node[vbox,text width=3.45cm,minimum height=1.1cm] (p2) at (7.15,3.5){\vtext{仅获准公开的报告快照\\有结果且获决定的签认}{Only permitted report snapshots\\Eligible, explicitly attested results}};
+\node[vbox,fill=gray!7,text width=3.45cm,minimum height=1.1cm] (p3) at (7.15,1.4){\vtext{AAP：共享领域语义\\MCP／A2A 适配未实现}{AAP: shared domain semantics\\MCP / A2A adapters unimplemented}};
+\node[vbox,text width=3.45cm,minimum height=1.1cm] (b1) at (12.15,5.6){\vtext{显式兴趣、推荐与关注\\另行审查验证计划}{Explicit interest, advice, follow\\Separate execution-plan review}};
+\node[vbox,fill=green!6,text width=3.45cm,minimum height=1.1cm] (b2) at (12.15,3.5){\vtext{完整私有报告与运行证据\\公开内容另获绑定许可}{Full private report and run evidence\\Bound permission for disclosure}};
+\node[vbox,fill=orange!8,text width=3.45cm,minimum height=1.1cm] (b3) at (12.15,1.4){\vtext{不可信作者任务\\子进程／超时；非安全沙箱}{Untrusted author task\\Subprocess / timeout; no secure sandbox}};
+\draw[varrow] (a2.east)--(4.65,3.5)--(4.65,5.6)--(p1.west);
+\draw[varrow] (p1.east)--(b1.west);
+\draw[varrow] (b2.west)--(p2.east);
+\draw[varrow] (b3.north)--(b2.south);
+\draw[varrow,dashed] (a3.south)--(2.15,-0.45)--(12.15,-0.45)--(b3.south);
+\node[font=\footnotesize,align=center,fill=white,text width=11.7cm] at (7.15,-1.05){\vtext{公开元数据不授予数据访问权；摘要不认证身份；作者内容始终是不可信数据。}{Public metadata grants no data access; digests do not authenticate identity; author content remains untrusted data.}};
+\end{tikzpicture}}
+\newcommand{\AAPMigration}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[vbox,text width=2.15cm,minimum height=2.2cm] (m) at (0,0){\vtext{作者指定\\自己的材料}{Author identifies\\own materials}};
+\node[vbox,text width=2.15cm,minimum height=2.2cm] (d) at (3,0){\vtext{A 转换草稿\\来源与缺口}{A prepares draft\\Sources and gaps}};
+\node[vbox,text width=2.15cm,minimum height=2.2cm] (c) at (6,0){\vtext{作者补充\\校验材料}{Author completes\\Validate materials}};
+\node[vbox,text width=2.15cm,minimum height=2.2cm] (h) at (9,0){\vtext{明确确认\\绑定草稿快照}{Explicit confirmation\\Bind draft snapshot}};
+\node[vbox,text width=2.15cm,minimum height=2.2cm] (r) at (12,0){\vtext{注册正式成果\\允许正式发现}{Register artifact\\Enable discovery}};
+\draw[varrow] (m)--(d);\draw[varrow] (d)--(c);\draw[varrow] (c)--(h);\draw[varrow] (h)--(r);
+\node[vbox,fill=orange!8,text width=5.15cm] (gap) at (4.5,-2.6){\vtext{缺失／未确认：保留草稿，不进入正式发现}{Missing / unconfirmed: retain draft; no formal discovery}};
+\draw[varrow,dashed] (d.south)--(3,-1.8)--(gap.north west);
+\draw[varrow,dashed] (h.south)--(9,-2.6)--(gap.east);
+\node[vbox,fill=gray!7,text width=3.1cm] (pdf) at (0,-4.5){\vtext{传统论文／PDF\\可选阅读视图}{Traditional paper / PDF\\Optional reading view}};
+\draw[varrow,dashed] (pdf.north)--(m.south);
+\node[align=left,font=\footnotesize,text width=8.2cm] at (8,-4.5){\vtext{受控转换只映射作者提供字段；任意 PDF 抽取、真实身份核验与迁移成本测量尚未实现。没有消费侧替他人正式发布的箭头。}{Controlled conversion maps author-provided fields. Arbitrary PDF extraction, real identity checks and migration-cost measurement remain unimplemented. No consumer publishes formally for another author.}};
+\end{tikzpicture}}
