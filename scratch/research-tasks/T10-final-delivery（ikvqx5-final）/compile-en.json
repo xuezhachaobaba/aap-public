@@ -1,0 +1,24 @@
+{
+  "language": "en",
+  "command": [
+    "/mnt/hdd/students/xzz/aap/scratch/ikvqwx-ikvqx2/paper/tools/compiler/bin/tectonic",
+    "--keep-logs",
+    "--keep-intermediates",
+    "-o",
+    "/mnt/hdd/students/xzz/aap/scratch/ikvqx5-final/build-en",
+    "aap-paper-v7-en.tex"
+  ],
+  "cwd": "/mnt/hdd/students/xzz/aap/paper",
+  "exit_code": 0,
+  "duration_s": 7.964214563369751,
+  "finished_at": "2026-11-17T09:22:34.174993+00:00",
+  "source_sha256": "220604380ec1636d80d036f1b26844f25d54aba659c8274661077306d103c746",
+  "environment": {
+    "XDG_CACHE_HOME": "/mnt/hdd/students/xzz/aap/scratch/ikvqwx-ikvqx2/paper/cache",
+    "TECTONIC_CACHE_DIR": "/mnt/hdd/students/xzz/aap/scratch/ikvqwx-ikvqx2/paper/cache/Tectonic",
+    "TMPDIR": "/mnt/hdd/students/xzz/aap/scratch/ikvqx5-final/tmp",
+    "FONTCONFIG_FILE": "/mnt/hdd/students/xzz/aap/scratch/ikvqwx-ikvqx2/paper/fontconfig.conf",
+    "LD_LIBRARY_PATH": "/mnt/hdd/students/xzz/aap/scratch/ikvqwx-ikvqx2/paper/tools/compiler/lib",
+    "SSL_CERT_FILE": "/etc/ssl/certs/ca-certificates.crt"
+  }
+}

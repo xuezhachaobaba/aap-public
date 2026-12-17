@@ -1,0 +1,29 @@
+{
+  "reason": "T10 changed only the archived-data figure utility; public workflow source and tests match the 62-file T08 validation manifest.",
+  "baseline": "3afea73446498cb3e44be0312720f6b5cd9198f2",
+  "command": [
+    "/mnt/hdd/students/xzz/aap/scratch/ikvqwi-workflow/.venv/bin/python",
+    "-m",
+    "pytest",
+    "--basetemp=/mnt/hdd/students/xzz/aap/scratch/ikvqx5-final/pytest",
+    "--junitxml=/mnt/hdd/students/xzz/aap/scratch/ikvqx5-final/pytest.xml",
+    "--tb=short"
+  ],
+  "cwd": "/mnt/hdd/students/xzz/aap/prototype",
+  "started_at": "2026-11-17T09:05:47.348026+00:00",
+  "finished_at": "2026-11-17T09:05:56.812467+00:00",
+  "exit_code": 1,
+  "figure_generator_sha256": "1906696247b5ccbf7ce688b299bebbbc9b2905f74bcc6791d1b8e59d7792ea26",
+  "stdout": "scratch/ikvqx5-final/pytest.stdout.log",
+  "stderr": "scratch/ikvqx5-final/pytest.stderr.log",
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "46",
+    "skipped": "0",
+    "tests": "243",
+    "time": "8.930",
+    "timestamp": "2026-11-17T09:05:47.661121+00:00",
+    "hostname": "185289b3c1b6"
+  }
+}

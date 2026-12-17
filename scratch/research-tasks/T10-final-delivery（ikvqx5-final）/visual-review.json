@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "reviewed_at": "2026-11-17T09:26:27.125823+00:00",
+  "reviewer": "lead agent visual inspection through image tool",
+  "coverage": [
+    "title/abstract",
+    "interaction",
+    "trust boundaries",
+    "migration",
+    "controlled results",
+    "claims longtable",
+    "offline longtable",
+    "scale and temporal plots",
+    "limitations and conclusions",
+    "references"
+  ],
+  "observations": [
+    "No clipped text or overlapping nodes on inspected pages.",
+    "Both scale legends stay below axes and clear of curves.",
+    "Whole L3-call and initial-holder labels use audited units.",
+    "Long commit IDs wrap without margin overflow.",
+    "The English research-agenda float now precedes the complete conclusion.",
+    "Final English page19 was refreshed after float placement and its current digest is included in the staged review evidence."
+  ],
+  "pdf_sha256": {
+    "zh": "f9d05fd33a65aea99ab875d9dad9820e27572ecfc914fc411ade0defb23e5bc8",
+    "en": "dbb53b7ff007b4f6d5ddcf4f8e06268ff22f4cd9abac2939fd7226b30f62224c"
+  },
+  "images": {
+    "zh": {
+      "1": "bb31c1f5c2777acdb5efb534b51cda65e7f3cef5a9c3aa810bea904aaec95af9",
+      "5": "aa41fd6c8e5269051ff2979669c1efde2c5bc3163ad57b133642b2b10a71ca28",
+      "6": "fe0bf8e5a564b50ed92c802b7a81da0b8751565ed9db5870ac431a5951a4f7bf",
+      "9": "f0b011e6a28d994d062ec0c0f72ce7945919385aa288ba65dc294e48d5a05668",
+      "12": "4f247f220c23eaeca109bb7bafe182d43db7dbd11b4b598efad01dfa33c13685",
+      "13": "c3b1a84b47f5ceca3c59f09592485ed5807391cdb8f6fb2e9f7f3024aa53322c",
+      "14": "9aef4024cae71364d0dcd50d80bd2fbfe70ad019135cf7f9e7c1681ee684af22",
+      "15": "fc2290c806ff8e5dea83bdfdde53cc3f299be53b9a381fbdae58369669a3b74b",
+      "17": "d6497818b7c2f11444502dc4a85211b10db15147feb49830c29e14f3bf25400e",
+      "18": "9a4da9c975e8499397f874ad1a4b8345939d1256effb03c3d4ddaa3a88903e17",
+      "20": "d4421d78368136a4223fb9bcea416fe00361e7983dcc050cb53496bac1b8726d"
+    },
+    "en": {
+      "1": "ab235c4dfffa295266724a046fcbef60c5eebcecd997c44c00fff090eb4a2670",
+      "6": "22a0ccf032d2faa627cbfe7be98927136ed1a941361b7294815c53163caa5d0b",
+      "7": "ede6b60179a36b73b1e45075ac3b28f76e0a2ea39cb654ed278f70c6c0fd251e",
+      "10": "7195fbacbc7e39e8dc1bfc76d675f92eb8d52b24de9c655264468d98b5006518",
+      "12": "e3c4373b4678a334e6b082389760fd7e69dd163e1f05067d675a471725d20728",
+      "14": "9deefc9e3406abcfdad4c8534f445f649d9e582b406e2e3667f795bba6b3e31d",
+      "15": "4433a900894d3286f6cd0cc0fb5cf911ced86f9683a62af8eacc9bb934b5e0a7",
+      "16": "904d72118ed96516f51f453b82dc8870ace7d4cea97df7c74e235af028736c97",
+      "17": "39a715f35f267550031e5ec25be35656f63e721115296a1cc85c0f5759d5842b",
+      "19": "173199c3f094cbbbe785566c988eb9036836bacb429636c4e94fa8832b5cfc3a",
+      "20": "e24bb3f072a0700a4db67782fa07b23fd5edb8948330f6256f580abb6cd99a5e",
+      "21": "d90cae4ae8497947b81f7249b0f4d3255bdf3b2ce6626e057642d3ec71952152",
+      "22": "7aa84acf0d7c5c7a19237f32b3733da3f40c5317c53a1f33ac4ef6a2ed3d4339"
+    }
+  },
+  "limits": [
+    "Visual inspection is a layout review, not a user study or scientific validation.",
+    "Some underfull/font-script/BibTeX/Tectonic rerun warnings remain in raw logs; unresolved references, overfull boxes and missing glyphs are zero."
+  ]
+}

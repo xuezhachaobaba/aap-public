@@ -1,0 +1,9 @@
+{
+  "preserved": true,
+  "user_added_lines": 23,
+  "user_removed_lines": 0,
+  "initial_working_sha256": "c7c0479a8f564bd52668ba0002c9eebc99738ff499d49de56dc92972da4c76e4",
+  "staged_task_version_sha256": "373077d815f8fb55cb84cc5a70ef47acf49bc45d304726c491d1fa4b34b02cfe",
+  "working_sha256": "d4486a3a0c0e5d9e68af68c6bdbe6dcfa31cf0e4fb1d77cae03159920cd18fc4",
+  "method": "Compare edited text spans before task and between current index/worktree; contexts and line offsets may change."
+}

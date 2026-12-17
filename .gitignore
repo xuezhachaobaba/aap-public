@@ -22,8 +22,11 @@ htmlcov/
 *.bbl
 *.blg
 
-# Local experiment runs and caches
-/scratch/
+# Local experiment runs and caches; the T10 acceptance record is included
+/scratch/*
+!/scratch/research-tasks/
+/scratch/research-tasks/*
+!/scratch/research-tasks/T10-final-delivery（ikvqx5-final）/
 aap-store/
 /tmp-store/
 .DS_Store

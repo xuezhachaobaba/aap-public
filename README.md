@@ -50,7 +50,7 @@ The formal experiment archives cited by the paper are in [`prototype/demos/`](pr
 
 ## Scope of this snapshot
 
-This public repository is a clean snapshot of the formal research materials. Internal working data, build caches, historical paper archives, release tarballs, and process records (the original research workspace's `scratch/` directory) are intentionally excluded.
+This public repository is a clean snapshot of the formal research materials. Internal working data, build caches, historical paper archives, release tarballs, and most process records are intentionally excluded. The paper's T10 acceptance record is included under [`scratch/research-tasks/T10-final-delivery（ikvqx5-final）/`](scratch/research-tasks/T10-final-delivery（ikvqx5-final）/README.md), because the manuscript's reproducibility appendix refers to it.
 
 ## License
 

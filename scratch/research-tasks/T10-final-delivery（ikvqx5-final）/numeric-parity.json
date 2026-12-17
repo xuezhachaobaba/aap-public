@@ -1,0 +1,29 @@
+{
+  "tab:controlled": {
+    "zh_only": {},
+    "en_only": {}
+  },
+  "tab:claims": {
+    "zh_only": {},
+    "en_only": {}
+  },
+  "tab:offline": {
+    "zh_only": {
+      "200": 1,
+      "10": 2
+    },
+    "en_only": {}
+  },
+  "manual_interpretation": {
+    "status": "matched measured values",
+    "tab:controlled": "All numeric tokens match.",
+    "tab:claims": "All numeric tokens match.",
+    "tab:offline": "Chinese repeats the 200-envelope denominator once and spells two quantities as 10; English uses ten for edge cases and the ten-person ring. These are wording/repetition differences, not different observations."
+  },
+  "temporal_bins": {
+    "all_annual_events": 8071,
+    "outside_2004_2025": 0,
+    "beaten_histogram_total": 6182,
+    "source": "prototype/demos/pwc-studies-v1.json#/s1_sota_temporal"
+  }
+}
