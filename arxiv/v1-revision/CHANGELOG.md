@@ -63,10 +63,15 @@
 
 ### 9. 作者、机构与通讯作者
 
-- 作者由占位 `AAP Working Group` 改为 Zhu Chao、Lin Sun、Zengwei Zheng、Zhengzhe Xiang。
+- 作者由占位 `AAP Working Group` 改为 Chao Zhu、Lin Sun、Zengwei Zheng、Zhengzhe Xiang。
 - 机构：School of Computer and Computing Science, Hangzhou City University, Hangzhou 310025, China。
 - Zhengzhe Xiang 标为通讯作者（`xiangzz@hzcu.edu.cn`）。
 - `pdftitle`/`pdfauthor` 同步更新。
+
+### 10. 附录公开工件地址
+
+- 将「public access location … remain to be confirmed」替换为公开工件仓库地址：`https://github.com/xuezhachaobaba/aap-public`。
+- 公开仓库包含论文引用的 `scratch/research-tasks/T10-final-delivery（ikvqx5-final）/` 验收子集，以及正文附录表格中的 `spec/`、`prototype/`、`paper/evidence/` 等路径对应材料。
 
 ## 二、保留未改的内容
 
@@ -76,8 +81,7 @@
 
 ## 三、待作者决定的事项
 
-- 公开工件地址（附录有一句待确认说明）。
-- arXiv 投稿表单：主分类、许可、提交人。
+- arXiv 投稿表单：主分类、提交人（论文许可已定：arXiv Non-exclusive Distribution License）。
 
 ## 四、验证结果
 

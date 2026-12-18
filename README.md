@@ -5,7 +5,7 @@ AAP is a domain protocol for native scholarly communication involving personal r
 This repository accompanies the preprint:
 
 > **Personal research agents in scholarly communication: a vision and the AAP domain protocol**  
-> Zhu Chao, Lin Sun, Zengwei Zheng, Zhengzhe Xiang  
+> Chao Zhu, Lin Sun, Zengwei Zheng, Zhengzhe Xiang  
 > School of Computer and Computing Science, Hangzhou City University, Hangzhou 310025, China  
 > Corresponding author: xiangzz@hzcu.edu.cn
 
@@ -56,6 +56,6 @@ This public repository is a clean snapshot of the formal research materials. Int
 
 Code, specification, and paper sources are released under the [MIT License](LICENSE).
 
-Copyright (c) 2026 Zhu Chao, Lin Sun, Zengwei Zheng, Zhengzhe Xiang.
+Copyright (c) 2026 Chao Zhu, Lin Sun, Zengwei Zheng, Zhengzhe Xiang.
 
 Some example artifact envelopes stored in experiment archives declare `Apache-2.0` in their data fields. Those values are experimental data content, not a license of this repository, and are preserved because they are covered by archive hashes.

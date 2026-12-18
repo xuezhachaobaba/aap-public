@@ -24,9 +24,9 @@
 \definecolor{layerthree}{HTML}{4361A6}
 \definecolor{layertwo}{HTML}{2A9D8F}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\hypersetup{pdftitle={Personal research agents in scholarly communication: a vision and the AAP domain protocol},pdfauthor={Zhu Chao, Lin Sun, Zengwei Zheng, Zhengzhe Xiang},pdfsubject={v7.2 domain protocol and controlled mechanism evidence}}
+\hypersetup{pdftitle={Personal research agents in scholarly communication: a vision and the AAP domain protocol},pdfauthor={Chao Zhu, Lin Sun, Zengwei Zheng, Zhengzhe Xiang},pdfsubject={v7.2 domain protocol and controlled mechanism evidence}}
 \title{Personal research agents in scholarly communication:\\a vision and the AAP domain protocol}
-\author{Zhu Chao,\quad Lin Sun,\quad Zengwei Zheng,\quad Zhengzhe Xiang\thanks{Corresponding author: \textnormal{xiangzz@hzcu.edu.cn}.}\\[0.5em]
+\author{Chao Zhu,\quad Lin Sun,\quad Zengwei Zheng,\quad Zhengzhe Xiang\thanks{Corresponding author: \textnormal{xiangzz@hzcu.edu.cn}.}\\[0.5em]
 \normalsize School of Computer and Computing Science,\\
 \normalsize Hangzhou City University, Hangzhou 310025, China}
 \date{14 December 2026\quad v7.2 arXiv}
@@ -442,7 +442,7 @@ Overall, the work establishes the executability and governance boundaries of a r
 
 \appendix
 \section{Artifacts and reproducibility notes}\label{app:repro}
-The research repository contains the reference implementation source, the working-draft specification, the controlled experiment archives, and the offline benchmark data. Table~\ref{tab:artifacts} identifies their repository-relative locations. The public access location and any separately distributed artifact package remain to be confirmed before release. The historical \localref{paper/evidence/aap-paper-v7-evidence-index.md}{v7 evidence index} provides a starting point for mapping claims to archive data fields; it is not an acceptance record for this preprint.
+The research repository contains the reference implementation source, the working-draft specification, the controlled experiment archives, and the offline benchmark data. Table~\ref{tab:artifacts} identifies their repository-relative locations. The public artifact repository is available at \url{https://github.com/xuezhachaobaba/aap-public}. The historical \localref{paper/evidence/aap-paper-v7-evidence-index.md}{v7 evidence index} provides a starting point for mapping claims to archive data fields; it is not an acceptance record for this preprint.
 
 \subsection{Source snapshot and regression test scope}\label{app:snapshot}
 The controlled business implementation described in Section~\ref{sec:implementation} is anchored to source baseline commit \path{3afea73446498cb3e44be0312720f6b5cd9198f2}. The controlled experiment archive records the pre-execution repository baseline commit \path{db30665f477ef5606c814c45deec61841fdc724a} and, through the \texttt{/snapshot/source\_sha256} verification manifest and the embedded bytes listed in \texttt{/retained\_files}, delimits precisely the business modules, test suites, experiment driver scripts, protocol specification, and synthetic classifier materials involved in this round. Per-file byte sizes and the SHA-256 fingerprint verification procedure are given in the \localref{prototype/docs/controlled-study.md}{controlled case description and recovery guide}.

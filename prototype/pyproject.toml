@@ -5,7 +5,7 @@ description = "Academic Agent Protocol (AAP) — reference implementation of an 
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Zhu Chao" }, { name = "Lin Sun" }, { name = "Zengwei Zheng" }, { name = "Zhengzhe Xiang" }]
+authors = [{ name = "Chao Zhu" }, { name = "Lin Sun" }, { name = "Zengwei Zheng" }, { name = "Zhengzhe Xiang" }]
 dependencies = [
     "pydantic>=2.7",
     "typer>=0.12",
